@@ -481,8 +481,8 @@
       "type": "talk",
       "publisher": "Atlanta Go User Group",
       "releaseDate": "2023-05-04",
-      "url": "https://github.com/mikeschinkel/go-debuggable-k3d-pod",
-      "summary": "Debugging a Go app with GoLand and Delve in a Kubernetes pod, on a local K3s cluster managed by K3d."
+      "url": "https://www.meetup.com/go-users-group-atlanta/events/292852642/",
+      "summary": "Debugging a Go app in a Kubernetes pod with GoLand and Delve, on a local K3s cluster. [Code and slides](https://github.com/mikeschinkel/go-debuggable-k3d-pod)."
     }
   ],
   "volunteer": [
