@@ -89,7 +89,7 @@ func TestBuildRealResume(t *testing.T) {
 		`<h1>Mike Schinkel</h1>`,
 		`href="faq/index.html"`,
 		`<h2>Earlier career</h2>`,
-		`Apr 2026 – present`,
+		`<span>Apr 2026 –</span> <span>present</span>`,
 		`<img src="photo.jpg"`,
 		`<article class="job screen">`,
 	} {

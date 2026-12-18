@@ -5,27 +5,27 @@ import (
 	"testing"
 )
 
-func TestFormatRange(t *testing.T) {
+func TestNewDateRange(t *testing.T) {
 	tests := []struct {
 		start, end Date
-		want       string
+		want       DateRange
 	}{
-		{"2026-04", "", "Apr 2026 – present"},
-		{"2024-08", "2024-10", "Aug 2024 – Oct 2024"},
-		{"1994", "2006", "1994 – 2006"},
-		{"2026-02-03", "2026-02-20", "Feb 2026"},
-		{"", "1988", "1988"},
+		{"2026-04", "", DateRange{"Apr 2026", "present"}},
+		{"2024-08", "2024-10", DateRange{"Aug 2024", "Oct 2024"}},
+		{"1994", "2006", DateRange{"1994", "2006"}},
+		{"2026-02-03", "2026-02-20", DateRange{"", "Feb 2026"}},
+		{"", "1988", DateRange{"", "1988"}},
 	}
 	for _, tt := range tests {
-		got, err := formatRange(tt.start, tt.end)
+		got, err := newDateRange(tt.start, tt.end)
 		if err != nil {
-			t.Errorf("formatRange(%q, %q): %v", tt.start, tt.end, err)
+			t.Errorf("newDateRange(%q, %q): %v", tt.start, tt.end, err)
 		}
 		if got != tt.want {
-			t.Errorf("formatRange(%q, %q) = %q, want %q", tt.start, tt.end, got, tt.want)
+			t.Errorf("newDateRange(%q, %q) = %q, want %q", tt.start, tt.end, got, tt.want)
 		}
 	}
-	_, err := formatRange("April", "")
+	_, err := newDateRange("April", "")
 	if !errors.Is(err, ErrInvalidDate) {
 		t.Errorf("error = %v, want %v", err, ErrInvalidDate)
 	}

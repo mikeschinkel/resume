@@ -85,7 +85,7 @@
   <h2>Volunteer work</h2>
   {{- range . }}
   <article class="job{{ if .Custom.WebOnly }} screen{{ end }}">
-    <p class="when">{{ dates .StartDate .EndDate }}</p>
+    <p class="when">{{ with dates .StartDate .EndDate }}{{ with .From }}<span>{{ . }} –</span> {{ end }}<span>{{ .To }}</span>{{ end }}</p>
     <div><h3>{{ .Position }}</h3>
     <p class="org">{{ if .URL }}<a href="{{ .URL }}">{{ .Organization }}</a>{{ else }}{{ .Organization }}{{ end }}</p>
     {{- with .Summary }}<p>{{ md . }}</p>{{ end }}
@@ -116,7 +116,7 @@
 
 {{ define "job" }}
   <article class="job{{ if .Custom.WebOnly }} screen{{ end }}">
-    <p class="when">{{ dates .StartDate .EndDate }}</p>
+    <p class="when">{{ with dates .StartDate .EndDate }}{{ with .From }}<span>{{ . }} –</span> {{ end }}<span>{{ .To }}</span>{{ end }}</p>
     <div><h3>{{ .Position }}{{ with .Type }} <span class="tag">{{ . }}</span>{{ end }}</h3>
     <p class="org">{{ if .URL }}<a href="{{ .URL }}">{{ .Name }}</a>{{ else }}{{ .Name }}{{ end }}</p>
     {{- with .Summary }}<p>{{ md . }}</p>{{ end }}

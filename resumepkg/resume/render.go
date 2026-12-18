@@ -94,7 +94,7 @@ end:
 func funcs() template.FuncMap {
 	return template.FuncMap{
 		"md":    inlineMarkdown,
-		"dates": formatRange,
+		"dates": newDateRange,
 		"date":  Date.Format,
 		"join":  strings.Join,
 		"bare":  bareURL,

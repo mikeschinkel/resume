@@ -53,10 +53,11 @@ section{margin-top:36px}
 h2{font-size:22px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
 section > p{margin:12px 0 0}
 h3{font-size:18px;line-height:1.35;font-weight:700;margin:0}
-.job{display:grid;grid-template-columns:11.5rem minmax(0,1fr);column-gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.job{display:grid;grid-template-columns:6.5rem minmax(0,1fr);column-gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
 .job:last-child{border-bottom:0;padding-bottom:0}
 .job p{margin:6px 0 0}
-.job .when{margin:0;font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--muted);padding-top:3px}
+.job .when{margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+.job .when span{display:block;white-space:nowrap}
 .job .org{margin:0;color:var(--muted)}
 .job .org a{color:var(--ink)}
 .job ul{margin:8px 0 0;padding-inline-start:1.2em}
@@ -75,7 +76,7 @@ h3{font-size:18px;line-height:1.35;font-weight:700;margin:0}
 main{padding-bottom:64px}
 @media(max-width:640px){
   .job,.skills div,.projects{grid-template-columns:minmax(0,1fr)}
-  .job .when{padding-top:0}
+  .job .when span{display:inline}
   .intro{display:flex;flex-direction:column}
   .intro::after{content:none}
   .intro h1,.intro .label{order:-1}
@@ -115,8 +116,9 @@ main{padding-bottom:64px}
   h2{font-size:12pt;margin-bottom:2pt;padding-bottom:2pt;break-after:avoid}
   section > p{margin-top:2pt}
   h3{font-size:10.2pt}
-  .job{grid-template-columns:1.3in minmax(0,1fr);column-gap:8pt;padding:3pt 0;border:0;break-inside:avoid}
-  .job .when{font-size:7.4pt;padding-top:1.5pt}
+  .job{grid-template-columns:.72in minmax(0,1fr);column-gap:8pt;padding:3pt 0;border:0;break-inside:avoid}
+  .job .when{font-size:9.2pt;line-height:1.32;padding-top:.5pt}
+  .job .when span{display:block}
   .job p{margin-top:1pt}
   .job h3,.job .org{display:inline}
   .job .org::before{content:"· "}

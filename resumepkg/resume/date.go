@@ -48,28 +48,31 @@ end:
 	return s, err
 }
 
-// formatRange shows "Aug 2024 – Oct 2024", with "present" for no end date.
-func formatRange(start, end Date) (s string, err error) {
-	var from, to string
+// DateRange is a formatted range, in two parts so the theme can stack them.
+// From is empty when there is only one date to show.
+type DateRange struct {
+	From string
+	To   string
+}
 
-	from, err = start.Format()
+// newDateRange formats a range, with "present" for no end date.
+func newDateRange(start, end Date) (r DateRange, err error) {
+	r.From, err = start.Format()
 	if err != nil {
 		goto end
 	}
-	to, err = end.Format()
+	r.To, err = end.Format()
 	if err != nil {
 		goto end
 	}
-	if to == "" {
-		to = "present"
+	if r.To == "" {
+		r.To = "present"
 	}
-	s = to
-	if from == "" || from == to {
-		goto end
+	if r.From == r.To {
+		r.From = ""
 	}
-	s = from + " – " + to
 end:
-	return s, err
+	return r, err
 }
 
 // isEarlier reports whether a job belongs in the "Earlier career" section.
