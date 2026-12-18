@@ -182,7 +182,7 @@ The following list excludes anything in the Go standard library — which is wha
 
 ### Technologies
 - [**REST**](https://en.wikipedia.org/wiki/REST) — _(I have been a student of REST [since 2006](https://mikeschinkel.com/tags/rest/) back when I coined the term [RESTafarian](https://mikeschinkel.com/2006/whatisarestafarian/), I have built REST-based services for two (2) decades.)_
-- [**OpenAPI**](https://www.openapis.org/what-is-openapi) — _(I have developed numerous microservice APIs in Go using OpenAPI, and from Jan 2025 to Jun 2026 I [volunteered with the OpenAPI Initiative](https://www.openapis.org/calendar))_
+- [**OpenAPI**](https://www.openapis.org/what-is-openapi) — _(I have developed numerous microservice APIs in Go using OpenAPI, and from Jan 2025 to Jun 2026 I [volunteered with the OpenAPI Initiative](https://www.openapis.org/))_
 - [**GitHub Actions**](https://github.com/features/actions) — _(I have been building CI/CD pipelines with Github Actions since my time at HPE and have not looked back, or at least not wanted to.)_
 - [**Packer**](https://www.packer.io/) — _(I configured Packer to build [ISO images](https://www.howtogeek.com/356714/what-is-an-iso-file-and-how-do-i-open-one/) and [OVA/OVF files](https://masteringvmware.com/what-is-ova-ovf-files/) for Go apps packaged into Linux Cent O/S and Ubuntu for some of HPE's end-user server products.)_
 - [**Sqlite**]() — _(I have used Sqlite both as a backend database for a Go-based daemon used by a browser extension I developed, and as a database container I prepared pro-bono for a competitors of a Data Science competition to access)_
@@ -223,7 +223,7 @@ There is only so much time in the day, so I have decided these are too deep and 
 - **Java** — _(why write a 10,000 line program in Java when 1000 in Go will do?)_
 - **C#/.NET** — _(too Java like, and too Microsoft-centric.)_
 - **Python** — _(indention in YAML is bad enough, but in a programming language?)_
-- **Ruby** — _(the aughts called and [want their programming language back](https://www.syntax-stories.com/2024/12/why-ruby-is-not-widely-used.html))_
+- **Ruby** — _(the aughts called and [want their programming language back](https://web.archive.org/web/20250529092114/https://www.syntax-stories.com/2024/12/why-ruby-is-not-widely-used.html))_
 - **TypeScript** — _(because using it [requires a build process](https://www.webdevtutor.net/blog/typescript-build-deploy))_
 - **PHP** — _([a fractal of bad design](https://eev.ee/blog/2012/04/09/php-a-fractal-of-bad-design/), even though I have 10 years experience)_
 - [**SPA Websites**](https://en.wikipedia.org/wiki/Single-page_application) — _([React](https://react.dev/), [Vue](https://vuejs.org/), [Angular](https://angularjs.org/), [Svelte](https://svelte.dev/), etc.)_

@@ -497,7 +497,7 @@
     {
       "organization": "Open Source Pull Requests",
       "position": "Contributor",
-      "url": "https://github.com/search?q=author:mikeschinkel&is:pr&is:merged&type=pullrequests",
+      "url": "https://github.com/search?q=author%3Amikeschinkel+is%3Apr+is%3Amerged&type=pullrequests",
       "startDate": "2013-09",
       "summary": "Active contributor to various open source projects, focusing on feature improvements and bug fixes",
       "highlights": [
