@@ -115,35 +115,6 @@
       ]
     },
     {
-      "name": "Technology Association of Georgia — Data Science SIG",
-      "position": "Database Engineer",
-      "startDate": "2023-11",
-      "endDate": "2024-03",
-      "highlights": [
-        "Prepared TAG client's data to be analyzed by Data Science competition participants",
-        "Worked with TAG's client to understand their business and desired outcomes",
-        "Exported SaaS data from QuickBooks, Salesforce, event management solutions",
-        "Wrote Go program to convert QuickBooks reports to CSV formats",
-        "Imported and consolidated data into a single Sqlite database file",
-        "Cleansed and related data to allow for accurate analysis",
-        "Anonymized data, removing personally identifiable information (PII)",
-        "Coordinated with contestants to help them understand the database"
-      ],
-      "keywords": [
-        "Data Science",
-        "Sqlite",
-        "ProBono",
-        "Salesforce",
-        "QuickBooks"
-      ],
-      "type": "pro bono",
-      "custom": {
-        "resume": {
-          "pdf": false
-        }
-      }
-    },
-    {
       "name": "SingleStore",
       "position": "Go Software Engineer",
       "type": "contract",
@@ -508,6 +479,7 @@
     {
       "name": "Debugging Go in Kubernetes",
       "type": "talk",
+      "publisher": "Atlanta Go User Group",
       "releaseDate": "2023-05-04",
       "url": "https://github.com/mikeschinkel/go-debuggable-k3d-pod",
       "summary": "Debugging a Go app with GoLand and Delve in a Kubernetes pod, on a local K3s cluster managed by K3d."
@@ -536,12 +508,21 @@
       ]
     },
     {
-      "organization": "Davis Direction Foundation",
-      "position": "Volunteer",
-      "url": "https://www.davisdirection.com/",
+      "organization": "Technology Association of Georgia — Data Science SIG",
+      "position": "Database Engineer",
       "startDate": "2023-11",
       "endDate": "2024-03",
-      "summary": "Prepared source data for distribution to TAG-for-Good Data Science Competition",
+      "summary": "Prepared the [Davis Direction Foundation](https://www.davisdirection.com/)'s data for the TAG-for-Good Data Science Competition.",
+      "highlights": [
+        "Prepared TAG client's data to be analyzed by Data Science competition participants",
+        "Worked with TAG's client to understand their business and desired outcomes",
+        "Exported SaaS data from QuickBooks, Salesforce, event management solutions",
+        "Wrote Go program to convert QuickBooks reports to CSV formats",
+        "Imported and consolidated data into a single Sqlite database file",
+        "Cleansed and related data to allow for accurate analysis",
+        "Anonymized data, removing personally identifiable information (PII)",
+        "Coordinated with contestants to help them understand the database"
+      ],
       "custom": {
         "resume": {
           "pdf": false
