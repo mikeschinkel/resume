@@ -38,7 +38,7 @@
       "position": "Creator and developer",
       "url": "https://newclarity.net/endless/",
       "startDate": "2026-04",
-      "summary": "A CLI for developers who run many Claude Code sessions at once. Each session gets its own task, Git worktree and sandbox. In active development; Endless is a code name.",
+      "summary": "An open source CLI for developers who run many Claude Code sessions at once. Each session gets its own task, Git worktree and sandbox. In active development; Endless is a code name.",
       "highlights": [
         "Built a CLI and Claude Code hooks that turn unsupervised AI coding into a controlled workflow: plan, build, verify, merge",
         "Keeps the developer in charge: Claude raises open questions before coding, and task-specific checks run before anything merges",
@@ -59,12 +59,12 @@
       "name": "NewClarity Consulting, LLC",
       "position": "Owner",
       "url": "https://newclarity.net/",
-      "startDate": "2007-01",
+      "startDate": "2006-10",
       "highlights": [
         "Merged four WordPress blogs (2004–2025) into one Hugo site in 3 days, keeping old links working through redirects and testing against 10,500 logged URLs; replaced 514 dead links with archived copies",
         "Built a Chrome extension for managing LinkedIn comments in 3 days (private, demo on request)",
         "Ran NewClarity for about a decade as a WordPress agency, building complex sites and plugins and leading development teams for clients",
-        "Served 10+ clients over almost two decades, specializing in recent years in Go, Kubernetes and automated CI/CD build systems",
+        "Served 10+ clients over two decades, specializing in recent years in Go, Kubernetes and automated CI/CD build systems",
         "Relaunched [newclarity.net](https://newclarity.net/) in 1 day"
       ],
       "keywords": [
@@ -77,13 +77,14 @@
     },
     {
       "name": "Codementor",
-      "position": "Software Development Mentor",
+      "position": "Mentor/Consultant",
       "type": "freelance",
       "url": "https://www.codementor.io/@mikeschinkel",
-      "startDate": "2024-11",
-      "endDate": "2026-03",
+      "startDate": "2025-03",
+      "endDate": "2026-07",
       "highlights": [
         "Taught Claude Code, Go, Bash, SQL, APIs and CI/CD to developers and to non-developers who want to build software",
+        "Consulted on API automation and redeveloped a WhatsApp e-commerce bot in Go",
         "Rated 5.0 from 35 reviews across 59 sessions and jobs since joining in 2014"
       ],
       "keywords": [
@@ -91,6 +92,7 @@
         "Go",
         "Bash",
         "SQL",
+        "API automation",
         "Mentoring"
       ]
     },
