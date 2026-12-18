@@ -6,7 +6,7 @@
     "image": "https://hire.mikeschinkel.com/photo.jpg",
     "email": "mike@newclarity.net",
     "url": "https://hire.mikeschinkel.com/",
-    "summary": "I build developer tools in Go, mostly CLIs and terminal UIs, and I use AI coding agents every day to do it. I'm building Endless, a CLI for running many Claude Code sessions at once while the developer stays in charge of decisions. Before that I did contract Go work for Five9, SingleStore and HPE. I've been shipping software for more than 30 years and founded a company that reached #123 on the 1999 Inc. 500.",
+    "summary": "I build developer tools in Go, mostly CLIs and terminal UIs, and I use AI coding agents every day to do it. I'm building Endless, a CLI for running many Claude Code sessions at once while the developer stays in charge of decisions. Before that I did contract Go work for Five9, SingleStore and HPE. I've been shipping software for more than 30 years and founded VBxtras, which sold software tools to Visual Basic developers and reached #123 on the 1999 Inc. 500.",
     "location": {
       "postalCode": "30308",
       "city": "Atlanta",
