@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="{{ with .Resume.Meta.Language }}{{ . }}{{ else }}en{{ end }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }}</title>
+<meta name="description" content="{{ .Description }}">
+<link rel="canonical" href="{{ .Canonical }}">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<link rel="stylesheet" href="{{ .Root }}assets/resume.css">
+<link rel="icon" href="{{ .Root }}assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Description }}">
+<meta property="og:url" content="{{ .Canonical }}">
+<meta property="og:type" content="profile">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  {{- if .Root }}
+  <a class="brand" href="{{ .Root }}index.html">{{ .Resume.Basics.Name }}</a>
+  {{- else }}
+  <span class="brand">Résumé</span>
+  {{- end }}
+  <nav aria-label="Site">
+    {{- if .Root }}<a href="{{ .Root }}index.html">Résumé</a>{{ end }}
+    {{- if .HasFAQ }}<a href="faq/index.html">FAQ</a>{{ end }}
+    {{- if .HasPDF }}<a href="{{ .Root }}resume.pdf">PDF</a>{{ end }}
+    <a href="{{ .Root }}resume.json">JSON</a>
+    <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
+  </nav>
+</header>
+<main id="main" class="wrap">
+{{ block "main" . }}{{ end }}
+</main>
+<script src="{{ .Root }}assets/resume.js" defer></script>
+</body>
+</html>

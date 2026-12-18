@@ -1,40 +1,54 @@
-# Mike Schinkel's Resume and Build scripts
+# Mike Schinkel's résumé
 
-To see a formatted version of my resume, [click here](https://registry.jsonresume.org/mikeschinkel)
+The source of [hire.mikeschinkel.com](https://hire.mikeschinkel.com/): a
+[JSON Resume](https://jsonresume.org/) document and the small Go app that turns
+it into a web page and a PDF.
 
-<!-- 
-My pdf permalink is https://hire.mikeschinkel.com
+| File | What |
+|---|---|
+| [`resume.json`](resume.json) | The résumé, in JSON Resume schema 1.11.0 |
+| [`FAQ.md`](FAQ.md) | Answers for recruiters and hiring managers, published at `/faq/` |
+| `cmd/resume`, `resumepkg/` | The Go app |
+| `resumepkg/resume/theme/` | Templates, CSS and JavaScript, embedded in the app |
+| `resumepkg/resume/schema/` | The pinned schema that `resume.json` is checked against |
 
-My `.docx` is at https://hire.mikeschinkel.com/resume.docx
--->
-## Repo Architecture
+## Build
 
-- `resume.fodt` is my resume's source file. 
+Needs [Go](https://go.dev/) 1.27 or later, and Chrome or Chromium for the PDF.
+[just](https://github.com/casey/just) is optional.
 
-- `.odt` is an open standard document format. It is functionally equivalent to the Microsoft Office Word document format. The difference is `.odt` does not impose upon the reader the requirement to purchase proprietary software available only on certain platforms. `.odt` is designed for compatibility. 
-
-- `.fodt` is a variation on the `.odt` format that is not zip-compressed, making it more suitable for storage in a version control system like Git.
-
-- Generating [hybrid PDFs](https://wiki.documentfoundation.org/Faq/Writer/PDF_Hybrid) is necessary for the build process.
-
-
-## Prerequisites/Setup
-1. Export a pdf manually with LibreOffice. When doing so, select _"Hybrid PDF"._ This configuration is then stored in your user preferences and used subsequently in this build process.
-
-2. Configure web server ssh credentials in `~/.ssh/config`
-```
-Host blog
-	User <username>
-	HostName mikeschinkel.com
-```
-3. Set up passwordless login to web server with
-```
-ssh-copy-id blog
+```bash
+just preview
 ```
 
-## Acknowledgements
+Without just:
 
-Huge thanks to:
+```bash
+go run ./cmd/resume build --faq FAQ.md
+```
 
-- [Eric Riese](https://github.com/er2) for [inspiring me](https://www.codementor.io/@ericriese/how-i-maintain-my-resume-and-why-2ac7ensiqk) to manage my resume on Github, [too](https://github.com/er2/resume).
-- All the devs who've contributed to [JSON Resume](https://jsonresume.org/) for their initiative to create a JSON-based standard for resumes.  
+That validates `resume.json`, then writes `index.html`, `resume.pdf`,
+`resume.json` and `faq/index.html` to `build/`. Add `--no-pdf` to skip the PDF
+and the need for Chrome.
+
+## Edit
+
+- The PDF shows the first four highlights of each job and the first four
+  projects; the web page shows them all. Put the strongest first.
+- Jobs that ended before 2010 go under "Earlier career".
+- Leave out `endDate` for something current.
+- Summaries and highlights may use inline Markdown.
+
+## Publish
+
+Pushing `main` runs `.github/workflows/deploy.yml`, which tests, builds and
+deploys to GitHub Pages. Pushing `dev` only tests and builds.
+
+## Thanks
+
+- [Eric Riese](https://github.com/er2) for
+  [inspiring me](https://www.codementor.io/@ericriese/how-i-maintain-my-resume-and-why-2ac7ensiqk)
+  to keep my résumé on GitHub, [too](https://github.com/er2/resume).
+- Everyone who has contributed to [JSON Resume](https://jsonresume.org/).
+- [Source Code Pro](https://github.com/adobe-fonts/source-code-pro), used under
+  the [SIL Open Font License](resumepkg/resume/theme/assets/fonts/OFL.txt).

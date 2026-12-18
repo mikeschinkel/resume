@@ -1,0 +1,119 @@
+/* hire.mikeschinkel.com. Colors, type and the Auto/Light/Dark toggle follow
+   mikeschinkel.com's site.css: near-black on ghostwhite, near-white on black,
+   1px hairlines, no shadows or gradients. */
+
+@font-face{font-family:"Source Code Pro";font-style:normal;font-weight:400 700;font-display:swap;
+  src:url(fonts/source-code-pro-normal-latin.woff2) format("woff2")}
+
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light dark}
+body{color-scheme:light dark}
+html[data-ms=light] body{color-scheme:light}
+html[data-ms=dark] body{color-scheme:dark}
+body{margin:0;overflow-x:clip;font-family:var(--sans);font-size:17px;line-height:1.55;font-kerning:normal;background:var(--bg);color:var(--ink);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Source Code Pro",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bg:light-dark(ghostwhite,#000000);--ink:light-dark(#111111,#f5f5f5);--muted:light-dark(#474747,#c4c4c4);
+  --line:light-dark(#d4d6dc,#2e2e2e);--link:light-dark(#5b21b6,#c4b5fd);--soft:light-dark(#dde2e8,#0f0f0f);
+  --site:52rem}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.wrap{max-width:var(--site);margin-inline:auto;padding-inline:20px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:6px 12px;z-index:10}
+.skip:focus{left:8px}
+.print{display:none}
+code{font-family:var(--mono);font-size:.88em;background:var(--soft);border:1px solid var(--line);padding:.05em .3em;border-radius:3px;overflow-wrap:anywhere}
+
+/* Top bar */
+.bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding-block:24px 8px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center}
+.bar nav a{color:var(--ink);text-decoration:none;font-size:16px}
+.bar nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}
+.theme-btn{display:inline-flex;gap:6px;align-items:center;font:inherit;border:1px solid var(--line);background:transparent;padding:4px 10px;min-height:34px;font-size:13px;cursor:pointer;border-radius:4px;color:var(--ink)}
+.theme-btn[hidden]{display:none}
+.theme-btn:hover{border-color:var(--ink)}
+.theme-btn svg{width:15px;height:15px}
+
+/* Intro */
+.intro{padding-block:36px 8px}
+h1{font-size:clamp(34px,5.5vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:0 0 10px}
+.label{font-size:21px;line-height:1.4;margin:0 0 14px}
+.contact{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0 0 20px;padding:0;font-size:15px;color:var(--muted)}
+.summary{margin:0}
+
+/* Sections */
+section{margin-top:36px}
+h2{font-size:22px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
+section > p{margin:12px 0 0}
+h3{font-size:18px;line-height:1.35;font-weight:700;margin:0}
+.job{display:grid;grid-template-columns:11.5rem minmax(0,1fr);column-gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0;padding-bottom:0}
+.job p{margin:6px 0 0}
+.job .when{margin:0;font-family:var(--mono);font-size:14px;line-height:1.5;color:var(--muted);padding-top:3px}
+.job .org{margin:0;color:var(--muted)}
+.job .org a{color:var(--ink)}
+.job ul{margin:8px 0 0;padding-inline-start:1.2em}
+.job li{margin-bottom:4px}
+.tag{display:inline-block;font-size:12px;font-weight:400;line-height:1.5;color:var(--muted);border:1px solid var(--line);padding:0 7px;border-radius:2px;vertical-align:2px;margin-inline-start:4px}
+.job .kw,.projects .kw{font-size:14px;color:var(--muted)}
+.skills{margin:0}
+.skills div{display:grid;grid-template-columns:16rem minmax(0,1fr);column-gap:24px;padding:10px 0;border-bottom:1px solid var(--line)}
+.skills div:last-child{border-bottom:0}
+.skills dt{font-weight:700}
+.skills dd{margin:0}
+.projects{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.projects li{padding:16px 0;border-bottom:1px solid var(--line)}
+.projects h3{display:inline}
+.projects p{margin:4px 0 0;font-size:16px}
+main{padding-bottom:64px}
+@media(max-width:640px){
+  .job,.skills div,.projects{grid-template-columns:minmax(0,1fr)}
+  .job .when{padding-top:0}
+}
+
+/* FAQ */
+.faq{max-width:42rem;padding-top:28px}
+.faq h1{font-size:clamp(30px,4.5vw,40px);line-height:1.12}
+.faq h2{margin:40px 0 10px}
+.faq h3{font-size:19px;margin:28px 0 6px}
+.faq h4{font-size:17px;margin:20px 0 6px}
+.faq p{margin:0 0 16px}
+.faq ul,.faq ol{padding-inline-start:1.4em;margin:0 0 16px}
+.faq li{margin-bottom:6px}
+.faq li p{margin:0}
+
+/* Print and PDF: always light, US Letter */
+@page{size:letter;margin:.5in .6in}
+@media print{
+  html,body,html[data-ms=dark] body{color-scheme:light}
+  body{font-size:9.6pt;line-height:1.38;--bg:#fff;--ink:#111;--muted:#444;--line:#ccc;--link:#111;--soft:#fff}
+  .bar,.skip,.screen{display:none}
+  .print{display:block}
+  .wrap{max-width:none;padding:0}
+  main{padding:0}
+  a{text-decoration:none}
+  code{font-size:.92em;border:0;padding:0}
+  .intro{padding:0}
+  h1{font-size:22pt;margin-bottom:2pt}
+  .label{font-size:12pt;margin-bottom:4pt}
+  .contact{font-size:9pt;gap:1pt 12pt;margin-bottom:7pt}
+  section{margin-top:11pt}
+  h2{font-size:12pt;margin-bottom:2pt;padding-bottom:2pt;break-after:avoid}
+  section > p{margin-top:4pt}
+  h3{font-size:10.2pt}
+  .job{grid-template-columns:1.42in minmax(0,1fr);column-gap:12pt;padding:5pt 0;break-inside:avoid}
+  .job .when{font-size:7.8pt;padding-top:1pt}
+  .job p{margin-top:2pt}
+  .job ul{margin-top:2pt}
+  .job li{margin-bottom:1pt}
+  .tag{font-size:8pt;border:0;padding:0}
+  .tag::before{content:"("}
+  .tag::after{content:")"}
+  .job .kw,.projects .kw{display:none}
+  .skills div{grid-template-columns:1.9in minmax(0,1fr);column-gap:12pt;padding:2pt 0;border:0}
+  .projects{column-gap:18pt}
+  .projects li{padding:4pt 0;border:0;break-inside:avoid}
+  .projects p{margin:0;font-size:9.2pt}
+}

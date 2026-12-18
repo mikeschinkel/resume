@@ -1,0 +1,71 @@
+package resumecmds
+
+import (
+	"github.com/mikeschinkel/go-cliutil"
+	"github.com/mikeschinkel/go-dt"
+	"github.com/mikeschinkel/resume/resumepkg/resume"
+)
+
+var _ cliutil.CommandHandler = (*BuildCmd)(nil)
+
+func init() {
+	cliutil.RegisterCommand(NewBuildCmd)
+}
+
+// BuildCmd builds the site.
+type BuildCmd struct {
+	*cliutil.CmdBase
+	file   string
+	faq    string
+	out    string
+	chrome string
+	noPDF  bool
+}
+
+// NewBuildCmd builds the build command.
+func NewBuildCmd() cliutil.Command {
+	c := &BuildCmd{}
+	c.CmdBase = cliutil.NewCmdBase(cliutil.CmdArgs{
+		Name:        "build",
+		Usage:       "build [--out <dir>] [--faq <file>] [--no-pdf] [--chrome <path>] [resume.json]",
+		Description: "Validate a resume and build its web page, PDF and FAQ page",
+		Order:       2,
+		ArgDefs: []*cliutil.ArgDef{
+			{Name: "file", Usage: "Resume to build", String: &c.file, DefaultString: defaultResume, Example: defaultResume},
+		},
+		FlagSets: []*cliutil.FlagSet{
+			{
+				Name: "build",
+				FlagDefs: []cliutil.FlagDef{
+					{Name: "out", Shortcut: 'o', Usage: "Directory to write into", DefaultString: "build", String: &c.out},
+					{Name: "faq", Usage: "Markdown file for the FAQ page; none means no FAQ page", String: &c.faq, Example: "FAQ.md"},
+					{Name: "no-pdf", Usage: "Skip the PDF, so Chrome is not needed", Bool: &c.noPDF},
+					{Name: "chrome", Usage: "Chrome or Chromium to print the PDF with; default is to look for one", String: &c.chrome},
+				},
+			},
+		},
+	})
+	return c
+}
+
+// Handle builds.
+func (c *BuildCmd) Handle(args cliutil.HandleArgs) (err error) {
+	var renderer *resume.HTMLRenderer
+
+	renderer, err = resume.NewHTMLRenderer()
+	if err != nil {
+		goto end
+	}
+	err = resume.Build(resume.BuildArgs{
+		Context:  args.Context,
+		Writer:   args.Writer,
+		Renderer: renderer,
+		Resume:   dt.Filepath(c.file),
+		FAQ:      dt.Filepath(c.faq),
+		OutDir:   dt.DirPath(c.out),
+		Chrome:   dt.Filepath(c.chrome),
+		NoPDF:    c.noPDF,
+	})
+end:
+	return err
+}

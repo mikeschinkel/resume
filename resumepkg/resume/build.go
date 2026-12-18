@@ -1,0 +1,163 @@
+package resume
+
+import (
+	"bytes"
+	"context"
+	"html/template"
+	"io/fs"
+
+	"github.com/mikeschinkel/go-cliutil"
+	"github.com/mikeschinkel/go-dt"
+)
+
+const (
+	resumeFile = dt.Filename("resume.json")
+	pdfFile    = dt.Filename("resume.pdf")
+	indexFile  = dt.Filename("index.html")
+	faqDir     = "faq"
+
+	dirMode  = 0o755
+	fileMode = 0o644
+)
+
+// BuildArgs is the input to Build.
+type BuildArgs struct {
+	Context  context.Context
+	Writer   cliutil.Writer
+	Renderer Renderer
+	Resume   dt.Filepath
+	FAQ      dt.Filepath // Empty means no FAQ page.
+	OutDir   dt.DirPath
+	Chrome   dt.Filepath
+	NoPDF    bool
+}
+
+// Build validates the resume, then writes the site: index.html, resume.pdf,
+// resume.json, the FAQ page and the theme's assets. It adds and overwrites
+// files in the output directory but never deletes any.
+func Build(args BuildArgs) (err error) {
+	var r *Resume
+	var raw, faq []byte
+	var page Page
+	var body template.HTML
+	var out dt.DirPath
+
+	r, raw, err = Load(args.Resume)
+	if err != nil {
+		goto end
+	}
+	out, err = args.OutDir.Abs()
+	if err != nil {
+		err = NewErr(ErrInvalidPath, "dir", args.OutDir, err)
+		goto end
+	}
+	page = Page{
+		Title:       r.Basics.Name + " — Résumé",
+		Description: r.Basics.Label,
+		Canonical:   r.Basics.URL,
+		HasPDF:      !args.NoPDF,
+		HasFAQ:      args.FAQ != "",
+		Resume:      r,
+	}
+	page.Recent, page.Earlier, err = splitWork(r.Work)
+	if err != nil {
+		goto end
+	}
+	err = writeAssets(out)
+	if err != nil {
+		goto end
+	}
+	err = writeFile(dt.FilepathJoin(out, resumeFile), raw)
+	if err != nil {
+		goto end
+	}
+	err = writePage(args.Renderer, dt.FilepathJoin(out, indexFile), ResumePage, page)
+	if err != nil {
+		goto end
+	}
+	if args.FAQ != "" {
+		faq, err = args.FAQ.ReadFile()
+		if err != nil {
+			err = NewErr(ErrReadingFAQ, "file", args.FAQ, err)
+			goto end
+		}
+		body, err = pageMarkdown(faq)
+		if err != nil {
+			goto end
+		}
+		err = writePage(args.Renderer, dt.FilepathJoin3(out, faqDir, indexFile), FAQPage, Page{
+			Title:       "FAQ — " + r.Basics.Name,
+			Description: "Questions recruiters and hiring managers ask " + r.Basics.Name,
+			Canonical:   dt.URL(string(r.Basics.URL) + faqDir + "/"),
+			Root:        "../",
+			HasPDF:      page.HasPDF,
+			Resume:      r,
+			Body:        body,
+		})
+		if err != nil {
+			goto end
+		}
+	}
+	if !args.NoPDF {
+		err = PrintPDF(PDFArgs{
+			Context: args.Context,
+			Chrome:  args.Chrome,
+			Page:    dt.FilepathJoin(out, indexFile),
+			Output:  dt.FilepathJoin(out, pdfFile),
+		})
+		if err != nil {
+			goto end
+		}
+	}
+	args.Writer.Printf("Built %s\n", out)
+end:
+	return err
+}
+
+func writePage(renderer Renderer, fp dt.Filepath, name PageName, page Page) (err error) {
+	var buf bytes.Buffer
+
+	err = renderer.Render(&buf, name, page)
+	if err != nil {
+		goto end
+	}
+	err = writeFile(fp, buf.Bytes())
+end:
+	return err
+}
+
+// writeAssets copies the theme's CSS, JavaScript, font and icon.
+func writeAssets(out dt.DirPath) (err error) {
+	root := themeDir + "/" + assetsDir
+	err = fs.WalkDir(themeFS, root, func(path string, d fs.DirEntry, err error) error {
+		var data []byte
+
+		if err != nil || d.IsDir() {
+			goto end
+		}
+		data, err = themeFS.ReadFile(path)
+		if err != nil {
+			goto end
+		}
+		err = writeFile(dt.FilepathJoin(out, path[len(themeDir)+1:]), data)
+	end:
+		return err
+	})
+	if err != nil {
+		err = NewErr(ErrWritingOutput, "dir", out, err)
+	}
+	return err
+}
+
+func writeFile(fp dt.Filepath, data []byte) (err error) {
+	err = fp.Dir().MkdirAll(dirMode)
+	if err != nil {
+		goto end
+	}
+	err = fp.WriteFile(data, fileMode)
+end:
+	if err != nil {
+		err = NewErr(ErrWritingOutput, "file", fp, err)
+	}
+	return err
+}

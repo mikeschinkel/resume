@@ -1,0 +1,121 @@
+{{ define "main" }}
+{{- with .Resume.Basics }}
+<div class="intro">
+  <h1>{{ .Name }}</h1>
+  {{- with .Label }}
+  <p class="label">{{ . }}</p>
+  {{- end }}
+  <ul class="contact">
+    {{- with .Location.City }}
+    <li>{{ . }}{{ with $.Resume.Basics.Location.Region }}, {{ . }}{{ end }}</li>
+    {{- end }}
+    {{- with .Email }}
+    <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+    {{- end }}
+    {{- range .Profiles }}
+    <li><a href="{{ .URL }}">{{ bare .URL }}</a></li>
+    {{- end }}
+  </ul>
+  {{- with .Summary }}
+  <p class="summary">{{ md . }}</p>
+  {{- end }}
+</div>
+{{- end }}
+{{- with .Resume.Objective }}
+<section class="avail">
+  <h2>Availability</h2>
+  <p>{{ md . }}</p>
+  {{- if $.HasFAQ }}
+  <p class="screen">Considering hiring me? <a href="faq/index.html">Read my FAQ</a>.</p>
+  <p class="print">Considering hiring me? Read my FAQ: <a href="{{ $.Canonical }}faq/">{{ bare $.Canonical }}/faq</a></p>
+  {{- end }}
+</section>
+{{- end }}
+{{- with .Recent }}
+<section>
+  <h2>Experience</h2>
+  {{- range . }}{{ template "job" . }}{{ end }}
+</section>
+{{- end }}
+{{- with .Resume.Skills }}
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    {{- range . }}
+    <div><dt>{{ .Name }}</dt><dd>{{ join .Keywords ", " }}</dd></div>
+    {{- end }}
+  </dl>
+</section>
+{{- end }}
+{{- with .Resume.Projects }}
+<section>
+  <h2>Open source and projects</h2>
+  <ul class="projects">
+    {{- range $i, $_ := . }}
+    <li{{ if webOnly $i }} class="screen"{{ end }}><h3>{{ if .URL }}<a href="{{ .URL }}">{{ .Name }}</a>{{ else }}{{ .Name }}{{ end }}</h3>{{ with .Type }} <span class="tag">{{ . }}</span>{{ end }}
+      {{- with .Summary }}<p>{{ md . }}</p>{{ end }}
+      {{- with .Keywords }}<p class="kw">{{ join . " · " }}</p>{{ end }}</li>
+    {{- end }}
+  </ul>
+  {{- if hasWebOnly (len .) }}
+  <p class="print">More projects, and more detail on each job: <a href="{{ $.Canonical }}">{{ bare $.Canonical }}</a></p>
+  {{- end }}
+</section>
+{{- end }}
+{{- with .Resume.Publications }}
+<section>
+  <h2>Talks</h2>
+  {{- range . }}
+  <article class="job">
+    <p class="when">{{ date .ReleaseDate }}</p>
+    <div><h3>{{ if .URL }}<a href="{{ .URL }}">{{ .Name }}</a>{{ else }}{{ .Name }}{{ end }}</h3>
+    <p class="org">{{ .Publisher }}</p>
+    {{- with .Summary }}<p>{{ md . }}</p>{{ end }}</div>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+{{- with .Resume.Volunteer }}
+<section>
+  <h2>Volunteer work</h2>
+  {{- range . }}
+  <article class="job">
+    <p class="when">{{ dates .StartDate .EndDate }}</p>
+    <div><h3>{{ .Position }}</h3>
+    <p class="org">{{ if .URL }}<a href="{{ .URL }}">{{ .Organization }}</a>{{ else }}{{ .Organization }}{{ end }}</p>
+    {{- with .Summary }}<p>{{ md . }}</p>{{ end }}
+    {{- with .Highlights }}<ul>{{ range $i, $h := . }}<li{{ if webOnly $i }} class="screen"{{ end }}>{{ md $h }}</li>{{ end }}</ul>{{ end }}</div>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+{{- with .Earlier }}
+<section>
+  <h2>Earlier career</h2>
+  {{- range . }}{{ template "job" . }}{{ end }}
+</section>
+{{- end }}
+{{- with .Resume.Education }}
+<section>
+  <h2>Education</h2>
+  {{- range . }}
+  <article class="job">
+    <p class="when">{{ date .EndDate }}</p>
+    <div><h3>{{ .StudyType }}{{ with .Area }}, {{ . }}{{ end }}</h3>
+    <p class="org">{{ if .URL }}<a href="{{ .URL }}">{{ .Institution }}</a>{{ else }}{{ .Institution }}{{ end }}</p></div>
+  </article>
+  {{- end }}
+</section>
+{{- end }}
+{{ end }}
+
+{{ define "job" }}
+  <article class="job">
+    <p class="when">{{ dates .StartDate .EndDate }}</p>
+    <div><h3>{{ .Position }}{{ with .Type }} <span class="tag">{{ . }}</span>{{ end }}</h3>
+    <p class="org">{{ if .URL }}<a href="{{ .URL }}">{{ .Name }}</a>{{ else }}{{ .Name }}{{ end }}</p>
+    {{- with .Summary }}<p>{{ md . }}</p>{{ end }}
+    {{- with .Highlights }}<ul>{{ range $i, $h := . }}<li{{ if webOnly $i }} class="screen"{{ end }}>{{ md $h }}</li>{{ end }}</ul>{{ end }}
+    {{- with .Keywords }}<p class="kw">{{ join . " · " }}</p>{{ end }}</div>
+  </article>
+{{- end }}

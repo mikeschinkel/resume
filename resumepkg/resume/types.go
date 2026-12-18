@@ -1,0 +1,113 @@
+package resume
+
+import (
+	"encoding/json"
+
+	"github.com/mikeschinkel/go-dt"
+)
+
+// Resume is the part of a JSON Resume document the theme shows. The schema,
+// not this type, decides what is valid.
+type Resume struct {
+	Basics       Basics        `json:"basics"`
+	Objective    string        `json:"objective"`
+	Work         []Work        `json:"work"`
+	Projects     []Project     `json:"projects"`
+	Skills       []Skill       `json:"skills"`
+	Publications []Publication `json:"publications"`
+	Volunteer    []Volunteer   `json:"volunteer"`
+	Education    []Education   `json:"education"`
+	Meta         Meta          `json:"meta"`
+}
+
+type Basics struct {
+	Name     string    `json:"name"`
+	Label    string    `json:"label"`
+	Email    string    `json:"email"`
+	URL      dt.URL    `json:"url"`
+	Summary  string    `json:"summary"`
+	Location Location  `json:"location"`
+	Profiles []Profile `json:"profiles"`
+}
+
+// Location is a place. The schema also allows plain text for some sections,
+// which lands in City.
+type Location struct {
+	City   string `json:"city"`
+	Region string `json:"region"`
+}
+
+// UnmarshalJSON accepts the object form and the free-text form.
+func (l *Location) UnmarshalJSON(data []byte) (err error) {
+	type object Location
+	if len(data) > 0 && data[0] == '"' {
+		err = json.Unmarshal(data, &l.City)
+		goto end
+	}
+	err = json.Unmarshal(data, (*object)(l))
+end:
+	return err
+}
+
+type Profile struct {
+	Network  string `json:"network"`
+	Username string `json:"username"`
+	URL      dt.URL `json:"url"`
+}
+
+type Work struct {
+	Name       string   `json:"name"`
+	Position   string   `json:"position"`
+	Type       string   `json:"type"`
+	URL        dt.URL   `json:"url"`
+	StartDate  Date     `json:"startDate"`
+	EndDate    Date     `json:"endDate"`
+	Summary    string   `json:"summary"`
+	Highlights []string `json:"highlights"`
+	Keywords   []string `json:"keywords"`
+}
+
+type Project struct {
+	Name     string   `json:"name"`
+	Type     string   `json:"type"`
+	URL      dt.URL   `json:"url"`
+	Summary  string   `json:"summary"`
+	Keywords []string `json:"keywords"`
+}
+
+type Skill struct {
+	Name     string   `json:"name"`
+	Keywords []string `json:"keywords"`
+}
+
+type Publication struct {
+	Name        string `json:"name"`
+	Type        string `json:"type"`
+	Publisher   string `json:"publisher"`
+	ReleaseDate Date   `json:"releaseDate"`
+	URL         dt.URL `json:"url"`
+	Summary     string `json:"summary"`
+}
+
+type Volunteer struct {
+	Organization string   `json:"organization"`
+	Position     string   `json:"position"`
+	URL          dt.URL   `json:"url"`
+	StartDate    Date     `json:"startDate"`
+	EndDate      Date     `json:"endDate"`
+	Summary      string   `json:"summary"`
+	Highlights   []string `json:"highlights"`
+}
+
+type Education struct {
+	Institution string `json:"institution"`
+	URL         dt.URL `json:"url"`
+	Area        string `json:"area"`
+	StudyType   string `json:"studyType"`
+	EndDate     Date   `json:"endDate"`
+}
+
+type Meta struct {
+	Canonical dt.URL `json:"canonical"`
+	Language  string `json:"language"`
+}
