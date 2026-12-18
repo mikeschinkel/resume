@@ -116,9 +116,9 @@
     },
     {
       "name": "SingleStore",
-      "position": "Go Software Engineer",
+      "position": "Senior Go Software Engineer",
       "type": "contract",
-      "startDate": "2022-08",
+      "startDate": "2022-09",
       "endDate": "2023-04",
       "highlights": [
         "Implemented real-time debugging of Kubernetes Operator using Go's Delve debugger",
@@ -144,8 +144,8 @@
       "name": "HPE",
       "position": "DevOps and Go Software Engineer",
       "type": "contract",
-      "startDate": "2021-08",
-      "endDate": "2022-08",
+      "startDate": "2021-09",
+      "endDate": "2022-09",
       "highlights": [
         "Worked on HTTP client & server in Go for CentOS-based gateway and Windows Server-based client for the collection of machine status and SQL Server perf metrics",
         "Built Jenkins jobs using Bash and Groovy to create CentOS-based RPMs and Ubuntu-based ISOs and OVAs",
@@ -198,7 +198,7 @@
       }
     },
     {
-      "name": "Resideo Technologies for FrontSide",
+      "name": "Frontside Software, for Resideo Technologies",
       "position": "Go Software Engineer",
       "type": "contract",
       "startDate": "2021-02",
