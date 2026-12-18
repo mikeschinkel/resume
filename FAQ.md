@@ -182,7 +182,7 @@ The following list excludes anything in the Go standard library — which is wha
 
 ### Technologies
 - [**REST**](https://en.wikipedia.org/wiki/REST) — _(I have been a student of REST [since 2006](https://mikeschinkel.com/tags/rest/) back when I coined the term [RESTafarian](https://mikeschinkel.com/2006/whatisarestafarian/), I have built REST-based services for two (2) decades.)_
-- [**OpenAPI**](https://www.openapis.org/what-is-openapi) — _(I have developed numerous microservice APIs in Go using OpenAPI, and since Jan 2025 I have been [volunteeering with the OpenAPI Initiative](https://www.openapis.org/calendar))_
+- [**OpenAPI**](https://www.openapis.org/what-is-openapi) — _(I have developed numerous microservice APIs in Go using OpenAPI, and from Jan 2025 to Jun 2026 I [volunteered with the OpenAPI Initiative](https://www.openapis.org/calendar))_
 - [**GitHub Actions**](https://github.com/features/actions) — _(I have been building CI/CD pipelines with Github Actions since my time at HPE and have not looked back, or at least not wanted to.)_
 - [**Packer**](https://www.packer.io/) — _(I configured Packer to build [ISO images](https://www.howtogeek.com/356714/what-is-an-iso-file-and-how-do-i-open-one/) and [OVA/OVF files](https://masteringvmware.com/what-is-ova-ovf-files/) for Go apps packaged into Linux Cent O/S and Ubuntu for some of HPE's end-user server products.)_
 - [**Sqlite**]() — _(I have used Sqlite both as a backend database for a Go-based daemon used by a browser extension I developed, and as a database container I prepared pro-bono for a competitors of a Data Science competition to access)_
