@@ -69,12 +69,14 @@
 {{- end }}
 {{- with .Resume.Publications }}
 <section>
-  <h2>Talks</h2>
+  <h2>Recent talks</h2>
   {{- range . }}
   <article class="job">
     <p class="when">{{ date .ReleaseDate }}</p>
     <div><h3>{{ if .URL }}<a href="{{ .URL }}">{{ .Name }}</a>{{ else }}{{ .Name }}{{ end }}</h3>
-    <p class="org">{{ .Publisher }}</p>
+    {{- with .Publisher }}
+    <p class="org">{{ . }}</p>
+    {{- end }}
     {{- with .Summary }}<p>{{ md . }}</p>{{ end }}</div>
   </article>
   {{- end }}

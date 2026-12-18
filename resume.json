@@ -502,6 +502,13 @@
       "publisher": "AI Tinkerers Atlanta",
       "releaseDate": "2026-04-21",
       "summary": "Five-minute live demo of Endless."
+    },
+    {
+      "name": "Debugging Go in Kubernetes",
+      "type": "talk",
+      "releaseDate": "2023-05-04",
+      "url": "https://github.com/mikeschinkel/go-debuggable-k3d-pod",
+      "summary": "Debugging a Go app with GoLand and Delve in a Kubernetes pod, on a local K3s cluster managed by K3d."
     }
   ],
   "volunteer": [
