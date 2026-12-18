@@ -11,6 +11,7 @@ var (
 	ErrInvalidSchema    = errors.New("invalid embedded schema")
 	ErrInvalidDate      = errors.New("invalid date")
 	ErrInvalidPath      = errors.New("invalid path")
+	ErrReadingPhoto     = errors.New("reading photo")
 	ErrReadingFAQ       = errors.New("reading FAQ")
 	ErrConvertingMD     = errors.New("converting Markdown")
 	ErrParsingTemplates = errors.New("parsing templates")

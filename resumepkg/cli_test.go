@@ -15,6 +15,7 @@ import (
 const (
 	realResume = "../resume.json"
 	realFAQ    = "../FAQ.md"
+	realPhoto  = "../photo.jpg"
 )
 
 func run(t *testing.T, words ...string) cliutiltest.Result {
@@ -79,7 +80,7 @@ func TestValidateMissingFile(t *testing.T) {
 // FAQ.md fails the tests and never reaches the site.
 func TestBuildRealResume(t *testing.T) {
 	out := t.TempDir()
-	got := run(t, "build", "--no-pdf", "--faq", realFAQ, "--out", out, realResume)
+	got := run(t, "build", "--no-pdf", "--faq", realFAQ, "--photo", realPhoto, "--out", out, realResume)
 	if got.Err != nil {
 		t.Fatal(got.Err)
 	}
@@ -89,6 +90,8 @@ func TestBuildRealResume(t *testing.T) {
 		`href="faq/index.html"`,
 		`<h2>Earlier career</h2>`,
 		`Apr 2026 – present`,
+		`<img src="photo.jpg"`,
+		`<article class="job screen">`,
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("index.html lacks %q", want)
@@ -103,6 +106,7 @@ func TestBuildRealResume(t *testing.T) {
 	if readFile(t, out, "resume.json") != readFile(t, realResume) {
 		t.Error("published resume.json differs from the source")
 	}
+	readFile(t, out, "photo.jpg")
 	for _, asset := range []string{"resume.css", "resume.js", "favicon.svg", "fonts/source-code-pro-normal-latin.woff2"} {
 		readFile(t, out, "assets", asset)
 	}
@@ -116,7 +120,7 @@ func TestBuildEscapesHTML(t *testing.T) {
 		t.Fatal(got.Err)
 	}
 	page := readFile(t, out, "index.html")
-	for _, bad := range []string{"<b>Ann", "<script>x", "javascript:x", "FAQ", "<ol>"} {
+	for _, bad := range []string{"<b>Ann", "<script>x", "javascript:x", "FAQ", "<ol>", "<img"} {
 		if strings.Contains(page, bad) {
 			t.Errorf("index.html contains %q", bad)
 		}

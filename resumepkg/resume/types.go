@@ -30,6 +30,19 @@ type Basics struct {
 	Profiles []Profile `json:"profiles"`
 }
 
+// Custom is this app's corner of the schema's free-form "custom" object:
+// {"resume": {"pdf": false}} keeps an entry on the web page but off the PDF.
+type Custom struct {
+	Resume struct {
+		PDF *bool `json:"pdf"`
+	} `json:"resume"`
+}
+
+// WebOnly reports whether the entry is left off the PDF.
+func (c Custom) WebOnly() bool {
+	return c.Resume.PDF != nil && !*c.Resume.PDF
+}
+
 // Location is a place. The schema also allows plain text for some sections,
 // which lands in City.
 type Location struct {
@@ -65,6 +78,7 @@ type Work struct {
 	Summary    string   `json:"summary"`
 	Highlights []string `json:"highlights"`
 	Keywords   []string `json:"keywords"`
+	Custom     Custom   `json:"custom"`
 }
 
 type Project struct {
@@ -97,6 +111,7 @@ type Volunteer struct {
 	EndDate      Date     `json:"endDate"`
 	Summary      string   `json:"summary"`
 	Highlights   []string `json:"highlights"`
+	Custom       Custom   `json:"custom"`
 }
 
 type Education struct {

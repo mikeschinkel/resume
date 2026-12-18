@@ -12,7 +12,7 @@ validate:
 
 # Build the site into build/
 build:
-    go run ./cmd/resume build --faq FAQ.md
+    go run ./cmd/resume build --faq FAQ.md --photo photo.jpg
 
 # Build, then open the page and the PDF (macOS)
 preview: build

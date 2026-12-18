@@ -13,6 +13,7 @@ import (
 const (
 	resumeFile = dt.Filename("resume.json")
 	pdfFile    = dt.Filename("resume.pdf")
+	photoFile  = dt.Filename("photo.jpg")
 	indexFile  = dt.Filename("index.html")
 	faqDir     = "faq"
 
@@ -27,17 +28,18 @@ type BuildArgs struct {
 	Renderer Renderer
 	Resume   dt.Filepath
 	FAQ      dt.Filepath // Empty means no FAQ page.
+	Photo    dt.Filepath // JPEG shown beside the name; empty means no photo.
 	OutDir   dt.DirPath
 	Chrome   dt.Filepath
 	NoPDF    bool
 }
 
 // Build validates the resume, then writes the site: index.html, resume.pdf,
-// resume.json, the FAQ page and the theme's assets. It adds and overwrites
+// resume.json, the photo, the FAQ page and the theme's assets. It adds and overwrites
 // files in the output directory but never deletes any.
 func Build(args BuildArgs) (err error) {
 	var r *Resume
-	var raw, faq []byte
+	var raw, faq, photo []byte
 	var page Page
 	var body template.HTML
 	var out dt.DirPath
@@ -70,6 +72,18 @@ func Build(args BuildArgs) (err error) {
 	err = writeFile(dt.FilepathJoin(out, resumeFile), raw)
 	if err != nil {
 		goto end
+	}
+	if args.Photo != "" {
+		photo, err = args.Photo.ReadFile()
+		if err != nil {
+			err = NewErr(ErrReadingPhoto, "file", args.Photo, err)
+			goto end
+		}
+		err = writeFile(dt.FilepathJoin(out, photoFile), photo)
+		if err != nil {
+			goto end
+		}
+		page.Photo = string(photoFile)
 	}
 	err = writePage(args.Renderer, dt.FilepathJoin(out, indexFile), ResumePage, page)
 	if err != nil {

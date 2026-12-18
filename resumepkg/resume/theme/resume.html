@@ -1,21 +1,26 @@
 {{ define "main" }}
 {{- with .Resume.Basics }}
 <div class="intro">
+  <aside class="card" aria-label="Contact">
+    {{- with $.Photo }}
+    <img src="{{ . }}" width="200" height="200" alt="{{ $.Resume.Basics.Name }}">
+    {{- end }}
+    <ul>
+      {{- with .Location.City }}
+      <li>{{ . }}{{ with $.Resume.Basics.Location.Region }}, {{ . }}{{ end }}</li>
+      {{- end }}
+      {{- with .Email }}
+      <li><a href="mailto:{{ . }}">{{ . }}</a></li>
+      {{- end }}
+      {{- range .Profiles }}
+      <li><a href="{{ .URL }}">{{ bare .URL }}</a></li>
+      {{- end }}
+    </ul>
+  </aside>
   <h1>{{ .Name }}</h1>
   {{- with .Label }}
   <p class="label">{{ . }}</p>
   {{- end }}
-  <ul class="contact">
-    {{- with .Location.City }}
-    <li>{{ . }}{{ with $.Resume.Basics.Location.Region }}, {{ . }}{{ end }}</li>
-    {{- end }}
-    {{- with .Email }}
-    <li><a href="mailto:{{ . }}">{{ . }}</a></li>
-    {{- end }}
-    {{- range .Profiles }}
-    <li><a href="{{ .URL }}">{{ bare .URL }}</a></li>
-    {{- end }}
-  </ul>
   {{- with .Summary }}
   <p class="summary">{{ md . }}</p>
   {{- end }}
@@ -79,7 +84,7 @@
 <section>
   <h2>Volunteer work</h2>
   {{- range . }}
-  <article class="job">
+  <article class="job{{ if .Custom.WebOnly }} screen{{ end }}">
     <p class="when">{{ dates .StartDate .EndDate }}</p>
     <div><h3>{{ .Position }}</h3>
     <p class="org">{{ if .URL }}<a href="{{ .URL }}">{{ .Organization }}</a>{{ else }}{{ .Organization }}{{ end }}</p>
@@ -110,7 +115,7 @@
 {{ end }}
 
 {{ define "job" }}
-  <article class="job">
+  <article class="job{{ if .Custom.WebOnly }} screen{{ end }}">
     <p class="when">{{ dates .StartDate .EndDate }}</p>
     <div><h3>{{ .Position }}{{ with .Type }} <span class="tag">{{ . }}</span>{{ end }}</h3>
     <p class="org">{{ if .URL }}<a href="{{ .URL }}">{{ .Name }}</a>{{ else }}{{ .Name }}{{ end }}</p>

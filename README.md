@@ -8,6 +8,7 @@ it into a web page and a PDF.
 |---|---|
 | [`resume.json`](resume.json) | The résumé, in JSON Resume schema 1.11.0 |
 | [`FAQ.md`](FAQ.md) | Answers for recruiters and hiring managers, published at `/faq/` |
+| `photo.jpg` | The photo beside the name, on the web page only |
 | `cmd/resume`, `resumepkg/` | The Go app |
 | `resumepkg/resume/theme/` | Templates, CSS and JavaScript, embedded in the app |
 | `resumepkg/resume/schema/` | The pinned schema that `resume.json` is checked against |
@@ -24,17 +25,18 @@ just preview
 Without just:
 
 ```bash
-go run ./cmd/resume build --faq FAQ.md
+go run ./cmd/resume build --faq FAQ.md --photo photo.jpg
 ```
 
 That validates `resume.json`, then writes `index.html`, `resume.pdf`,
-`resume.json` and `faq/index.html` to `build/`. Add `--no-pdf` to skip the PDF
+`resume.json`, `photo.jpg` and `faq/index.html` to `build/`. Add `--no-pdf` to skip the PDF
 and the need for Chrome.
 
 ## Edit
 
 - The PDF shows the first four highlights of each job and the first four
   projects; the web page shows them all. Put the strongest first.
+- To keep a whole job off the PDF, give it `"custom": {"resume": {"pdf": false}}`.
 - Jobs that ended before 2010 go under "Earlier career".
 - Leave out `endDate` for something current.
 - Summaries and highlights may use inline Markdown.

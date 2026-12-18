@@ -3,6 +3,7 @@
   "basics": {
     "name": "Mike Schinkel",
     "label": "Go developer building CLI tools and AI-assisted development workflows",
+    "image": "https://hire.mikeschinkel.com/photo.jpg",
     "email": "mike@newclarity.net",
     "url": "https://hire.mikeschinkel.com/",
     "summary": "I build developer tools in Go, mostly CLIs and terminal UIs, and I use AI coding agents every day to do it. I'm building Endless, a CLI for running many Claude Code sessions at once while the developer stays in charge of decisions. Before that I did contract Go work for Five9, SingleStore and HPE. I've been shipping software for more than 30 years and founded a company that reached #123 on the 1999 Inc. 500.",
@@ -62,8 +63,8 @@
       "highlights": [
         "Merged four WordPress blogs (2004–2025) into one Hugo site in 3 days, keeping old links working through redirects and testing against 10,500 logged URLs; replaced 514 dead links with archived copies",
         "Built a Chrome extension for managing LinkedIn comments in 3 days (private, demo on request)",
-        "Served 10+ clients over almost two decades, specializing in recent years in Go, Kubernetes and automated CI/CD build systems",
         "Ran NewClarity for about a decade as a WordPress agency, building complex sites and plugins and leading development teams for clients",
+        "Served 10+ clients over almost two decades, specializing in recent years in Go, Kubernetes and automated CI/CD build systems",
         "Relaunched [newclarity.net](https://newclarity.net/) in 1 day"
       ],
       "keywords": [
@@ -133,7 +134,12 @@
         "Salesforce",
         "QuickBooks"
       ],
-      "type": "pro bono"
+      "type": "pro bono",
+      "custom": {
+        "resume": {
+          "pdf": false
+        }
+      }
     },
     {
       "name": "SingleStore",
@@ -211,7 +217,12 @@
         "Go",
         "Skills assessment",
         "Test authoring"
-      ]
+      ],
+      "custom": {
+        "resume": {
+          "pdf": false
+        }
+      }
     },
     {
       "name": "Resideo Technologies for FrontSide",
@@ -508,10 +519,10 @@
       "startDate": "2013-09",
       "summary": "Active contributor to various open source projects, focusing on feature improvements and bug fixes",
       "highlights": [
+        "More than 70 pull requests merged into other people's projects",
         "micromdm/plist — PR #46: Allow `*any` when using `UnmarshalPlist()` (merged, 2025)",
         "sqlc-dev/sqlc — PR #3135: Avoid generating empty Go imports statement (merged, 2024)",
-        "vmware/govmomi — PR #2840: Fixed docs for govc library.info w/-json (merged, 2022)",
-        "More than 70 pull requests merged into other people's projects"
+        "vmware/govmomi — PR #2840: Fixed docs for govc library.info w/-json (merged, 2022)"
       ]
     },
     {
@@ -520,7 +531,12 @@
       "url": "https://www.davisdirection.com/",
       "startDate": "2023-11",
       "endDate": "2024-03",
-      "summary": "Prepared source data for distribution to TAG-for-Good Data Science Competition"
+      "summary": "Prepared source data for distribution to TAG-for-Good Data Science Competition",
+      "custom": {
+        "resume": {
+          "pdf": false
+        }
+      }
     }
   ],
   "education": [

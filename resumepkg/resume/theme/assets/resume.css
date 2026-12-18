@@ -40,10 +40,15 @@ code{font-family:var(--mono);font-size:.88em;background:var(--soft);border:1px s
 .intro{padding-block:36px 8px}
 h1{font-size:clamp(34px,5.5vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:800;margin:0 0 10px}
 .label{font-size:21px;line-height:1.4;margin:0 0 14px}
-.contact{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0 0 20px;padding:0;font-size:15px;color:var(--muted)}
+.card{float:right;width:230px;margin:4px 0 20px 32px;padding:14px;border:1px solid var(--line);border-radius:4px;font-size:14px;line-height:1.45}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;margin-bottom:12px}
+.card ul{list-style:none;margin:0;padding:0;color:var(--muted)}
+.card li + li{margin-top:5px}
+.card a{white-space:nowrap}
 .summary{margin:0}
 
 /* Sections */
+.intro::after{content:"";display:block;clear:both}
 section{margin-top:36px}
 h2{font-size:22px;line-height:1.25;letter-spacing:-.01em;font-weight:800;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--ink)}
 section > p{margin:12px 0 0}
@@ -71,6 +76,11 @@ main{padding-bottom:64px}
 @media(max-width:640px){
   .job,.skills div,.projects{grid-template-columns:minmax(0,1fr)}
   .job .when{padding-top:0}
+  .intro{display:flex;flex-direction:column}
+  .intro::after{content:none}
+  .intro h1,.intro .label{order:-1}
+  .card{float:none;width:auto;margin:0 0 20px;display:flex;gap:16px;align-items:center}
+  .card img{width:96px;margin:0}
 }
 
 /* FAQ */
@@ -85,10 +95,10 @@ main{padding-bottom:64px}
 .faq li p{margin:0}
 
 /* Print and PDF: always light, US Letter */
-@page{size:letter;margin:.5in .6in}
+@page{size:letter;margin:.45in .55in}
 @media print{
   html,body,html[data-ms=dark] body{color-scheme:light}
-  body{font-size:9.6pt;line-height:1.38;--bg:#fff;--ink:#111;--muted:#444;--line:#ccc;--link:#111;--soft:#fff}
+  body{font-size:9.2pt;line-height:1.32;--bg:#fff;--ink:#111;--muted:#444;--line:#ccc;--link:#111;--soft:#fff}
   .bar,.skip,.screen{display:none}
   .print{display:block}
   .wrap{max-width:none;padding:0}
@@ -98,22 +108,26 @@ main{padding-bottom:64px}
   .intro{padding:0}
   h1{font-size:22pt;margin-bottom:2pt}
   .label{font-size:12pt;margin-bottom:4pt}
-  .contact{font-size:9pt;gap:1pt 12pt;margin-bottom:7pt}
-  section{margin-top:11pt}
+  .card{float:right;display:block;width:auto;margin:0 0 4pt 18pt;padding:0;border:0;font-size:8.8pt;line-height:1.35;text-align:right}
+  .card img{display:none}
+  .card li + li{margin-top:0}
+  section{margin-top:8pt}
   h2{font-size:12pt;margin-bottom:2pt;padding-bottom:2pt;break-after:avoid}
-  section > p{margin-top:4pt}
+  section > p{margin-top:2pt}
   h3{font-size:10.2pt}
-  .job{grid-template-columns:1.42in minmax(0,1fr);column-gap:12pt;padding:5pt 0;break-inside:avoid}
-  .job .when{font-size:7.8pt;padding-top:1pt}
-  .job p{margin-top:2pt}
-  .job ul{margin-top:2pt}
-  .job li{margin-bottom:1pt}
+  .job{grid-template-columns:1.3in minmax(0,1fr);column-gap:8pt;padding:3pt 0;border:0;break-inside:avoid}
+  .job .when{font-size:7.4pt;padding-top:1.5pt}
+  .job p{margin-top:1pt}
+  .job h3,.job .org{display:inline}
+  .job .org::before{content:"· "}
+  .job ul{margin-top:1pt}
+  .job li{margin-bottom:0}
   .tag{font-size:8pt;border:0;padding:0}
   .tag::before{content:"("}
   .tag::after{content:")"}
   .job .kw,.projects .kw{display:none}
-  .skills div{grid-template-columns:1.9in minmax(0,1fr);column-gap:12pt;padding:2pt 0;border:0}
+  .skills div{grid-template-columns:1.9in minmax(0,1fr);column-gap:12pt;padding:.5pt 0;border:0}
   .projects{column-gap:18pt}
-  .projects li{padding:4pt 0;border:0;break-inside:avoid}
-  .projects p{margin:0;font-size:9.2pt}
+  .projects li{padding:2pt 0;border:0;break-inside:avoid}
+  .projects p{margin:0;font-size:8.9pt}
 }

@@ -17,6 +17,7 @@ type BuildCmd struct {
 	*cliutil.CmdBase
 	file   string
 	faq    string
+	photo  string
 	out    string
 	chrome string
 	noPDF  bool
@@ -27,7 +28,7 @@ func NewBuildCmd() cliutil.Command {
 	c := &BuildCmd{}
 	c.CmdBase = cliutil.NewCmdBase(cliutil.CmdArgs{
 		Name:        "build",
-		Usage:       "build [--out <dir>] [--faq <file>] [--no-pdf] [--chrome <path>] [resume.json]",
+		Usage:       "build [--out <dir>] [--faq <file>] [--photo <file>] [--no-pdf] [--chrome <path>] [resume.json]",
 		Description: "Validate a resume and build its web page, PDF and FAQ page",
 		Order:       2,
 		ArgDefs: []*cliutil.ArgDef{
@@ -39,6 +40,7 @@ func NewBuildCmd() cliutil.Command {
 				FlagDefs: []cliutil.FlagDef{
 					{Name: "out", Shortcut: 'o', Usage: "Directory to write into", DefaultString: "build", String: &c.out},
 					{Name: "faq", Usage: "Markdown file for the FAQ page; none means no FAQ page", String: &c.faq, Example: "FAQ.md"},
+					{Name: "photo", Usage: "JPEG to show beside the name on the web page", String: &c.photo, Example: "photo.jpg"},
 					{Name: "no-pdf", Usage: "Skip the PDF, so Chrome is not needed", Bool: &c.noPDF},
 					{Name: "chrome", Usage: "Chrome or Chromium to print the PDF with; default is to look for one", String: &c.chrome},
 				},
@@ -62,6 +64,7 @@ func (c *BuildCmd) Handle(args cliutil.HandleArgs) (err error) {
 		Renderer: renderer,
 		Resume:   dt.Filepath(c.file),
 		FAQ:      dt.Filepath(c.faq),
+		Photo:    dt.Filepath(c.photo),
 		OutDir:   dt.DirPath(c.out),
 		Chrome:   dt.Filepath(c.chrome),
 		NoPDF:    c.noPDF,

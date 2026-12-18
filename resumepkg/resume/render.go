@@ -38,6 +38,7 @@ type Page struct {
 	// relative so the pages also work from disk, which is how the PDF is printed.
 	Root    string
 	HasPDF  bool
+	Photo   string // File name of the photo, or empty for none.
 	HasFAQ  bool
 	Resume  *Resume
 	Recent  []Work
