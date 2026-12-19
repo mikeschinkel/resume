@@ -27,8 +27,12 @@ jobs:
           go-version-file: go.mod
       - name: Test
         run: go test ./...
+      # The analytics token is public: it is in the page. Only this build gets
+      # it, so local previews never count as visits.
       - name: Build the site
-        run: go run ./cmd/resume build --faq FAQ.md --photo photo.jpg --out build
+        run: >-
+          go run ./cmd/resume build --faq FAQ.md --photo photo.jpg --out build
+          --analytics ec263af3ba9b42f599d50710a904e831
       - uses: actions/upload-pages-artifact@v5
         with:
           path: build
