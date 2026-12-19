@@ -59,6 +59,8 @@ func PrintPDF(args PDFArgs) (err error) {
 		"--disable-gpu",
 		"--no-first-run",
 		"--no-pdf-header-footer",
+		// Print offline, so a build never counts as a visit in the analytics.
+		"--host-resolver-rules=MAP * ~NOTFOUND",
 		"--user-data-dir="+string(profile),
 		"--print-to-pdf="+string(args.Output),
 		page.String(),

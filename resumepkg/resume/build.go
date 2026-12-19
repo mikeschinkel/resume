@@ -36,6 +36,8 @@ type BuildArgs struct {
 	OutDir   dt.DirPath
 	Chrome   dt.Filepath
 	NoPDF    bool
+	// Analytics is a Cloudflare Web Analytics site token; empty means none.
+	Analytics string
 }
 
 // Build validates the resume, then writes the site: index.html, the PDF
@@ -64,6 +66,7 @@ func Build(args BuildArgs) (err error) {
 		Description: r.Basics.Label,
 		Canonical:   r.Basics.URL,
 		HasFAQ:      args.FAQ != "",
+		Analytics:   args.Analytics,
 		Resume:      r,
 	}
 	if !args.NoPDF {
@@ -113,6 +116,7 @@ func Build(args BuildArgs) (err error) {
 			Canonical:   dt.URL(string(r.Basics.URL) + faqDir + "/"),
 			Root:        "../",
 			PDF:         page.PDF,
+			Analytics:   args.Analytics,
 			Resume:      r,
 			Body:        body,
 		})

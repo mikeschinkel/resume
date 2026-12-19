@@ -44,6 +44,8 @@ type Page struct {
 	Recent  []Work
 	Earlier []Work
 	Body    template.HTML
+	// Analytics is a Cloudflare Web Analytics site token, or empty for none.
+	Analytics string
 }
 
 // Renderer writes one page. It is an interface so another template language

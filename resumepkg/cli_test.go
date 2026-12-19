@@ -130,6 +130,30 @@ func TestBuildEscapesHTML(t *testing.T) {
 	}
 }
 
+func TestBuildAnalytics(t *testing.T) {
+	const beacon = "cloudflareinsights.com"
+	for _, token := range []string{"", "abc123"} {
+		out := t.TempDir()
+		words := []string{"build", "--no-pdf", "--faq", realFAQ, "--out", out}
+		if token != "" {
+			words = append(words, "--analytics", token)
+		}
+		got := run(t, append(words, realResume)...)
+		if got.Err != nil {
+			t.Fatal(got.Err)
+		}
+		for _, page := range []string{"index.html", "faq/index.html"} {
+			text := readFile(t, out, page)
+			if strings.Contains(text, beacon) != (token != "") {
+				t.Errorf("token %q: %s has the beacon = %v", token, page, token == "")
+			}
+			if token != "" && !strings.Contains(text, token) {
+				t.Errorf("%s lacks the token", page)
+			}
+		}
+	}
+}
+
 func TestBuildMissingChrome(t *testing.T) {
 	got := run(t, "build", "--out", t.TempDir(), "--chrome", "no-such-chrome", realResume)
 	if !errors.Is(got.Err, resume.ErrChromeNotFound) {
