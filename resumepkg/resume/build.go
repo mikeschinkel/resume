@@ -5,6 +5,8 @@ import (
 	"context"
 	"html/template"
 	"io/fs"
+	"strings"
+	"unicode"
 
 	"github.com/mikeschinkel/go-cliutil"
 	"github.com/mikeschinkel/go-dt"
@@ -12,8 +14,10 @@ import (
 
 const (
 	resumeFile = dt.Filename("resume.json")
-	pdfFile    = dt.Filename("resume.pdf")
 	photoFile  = dt.Filename("photo.jpg")
+	// oldPDFFile is the PDF's first address. It gets a copy, because GitHub
+	// Pages cannot redirect a PDF.
+	oldPDFFile = dt.Filename("resume.pdf")
 	indexFile  = dt.Filename("index.html")
 	faqDir     = "faq"
 
@@ -34,15 +38,17 @@ type BuildArgs struct {
 	NoPDF    bool
 }
 
-// Build validates the resume, then writes the site: index.html, resume.pdf,
-// resume.json, the photo, the FAQ page and the theme's assets. It adds and overwrites
-// files in the output directory but never deletes any.
+// Build validates the resume, then writes the site: index.html, the PDF
+// (named after the person, such as Ann-Lee-Resume.pdf), resume.json, the photo,
+// the FAQ page and the theme's assets. It adds and overwrites files in the
+// output directory but never deletes any.
 func Build(args BuildArgs) (err error) {
 	var r *Resume
-	var raw, faq, photo []byte
+	var raw, faq, photo, pdf []byte
 	var page Page
 	var body template.HTML
 	var out dt.DirPath
+	var pdfPath dt.Filepath
 
 	r, raw, err = Load(args.Resume)
 	if err != nil {
@@ -57,9 +63,11 @@ func Build(args BuildArgs) (err error) {
 		Title:       r.Basics.Name + " — Résumé",
 		Description: r.Basics.Label,
 		Canonical:   r.Basics.URL,
-		HasPDF:      !args.NoPDF,
 		HasFAQ:      args.FAQ != "",
 		Resume:      r,
+	}
+	if !args.NoPDF {
+		page.PDF = pdfName(r.Basics.Name)
 	}
 	page.Recent, page.Earlier, err = splitWork(r.Work)
 	if err != nil {
@@ -104,7 +112,7 @@ func Build(args BuildArgs) (err error) {
 			Description: "Questions recruiters and hiring managers ask " + r.Basics.Name,
 			Canonical:   dt.URL(string(r.Basics.URL) + faqDir + "/"),
 			Root:        "../",
-			HasPDF:      page.HasPDF,
+			PDF:         page.PDF,
 			Resume:      r,
 			Body:        body,
 		})
@@ -113,12 +121,22 @@ func Build(args BuildArgs) (err error) {
 		}
 	}
 	if !args.NoPDF {
+		pdfPath = dt.FilepathJoin(out, page.PDF)
 		err = PrintPDF(PDFArgs{
 			Context: args.Context,
 			Chrome:  args.Chrome,
 			Page:    dt.FilepathJoin(out, indexFile),
-			Output:  dt.FilepathJoin(out, pdfFile),
+			Output:  pdfPath,
 		})
+		if err != nil {
+			goto end
+		}
+		pdf, err = pdfPath.ReadFile()
+		if err != nil {
+			err = NewErr(ErrPrintingPDF, "file", pdfPath, err)
+			goto end
+		}
+		err = writeFile(dt.FilepathJoin(out, oldPDFFile), pdf)
 		if err != nil {
 			goto end
 		}
@@ -126,6 +144,15 @@ func Build(args BuildArgs) (err error) {
 	args.Writer.Printf("Built %s\n", out)
 end:
 	return err
+}
+
+// pdfName names the PDF after the person, so a downloaded copy needs no
+// renaming: "Ann Lee" gives Ann-Lee-Resume.pdf.
+func pdfName(name string) dt.Filename {
+	words := strings.FieldsFunc(name, func(r rune) bool {
+		return !unicode.IsLetter(r) && !unicode.IsDigit(r)
+	})
+	return dt.Filename(strings.Join(append(words, "Resume.pdf"), "-"))
 }
 
 func writePage(renderer Renderer, fp dt.Filepath, name PageName, page Page) (err error) {

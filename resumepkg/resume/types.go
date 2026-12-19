@@ -1,6 +1,8 @@
 package resume
 
 import (
+	"strings"
+
 	"encoding/json"
 
 	"github.com/mikeschinkel/go-dt"
@@ -123,6 +125,14 @@ type Education struct {
 }
 
 type Meta struct {
-	Canonical dt.URL `json:"canonical"`
-	Language  string `json:"language"`
+	Canonical    dt.URL `json:"canonical"`
+	LastModified string `json:"lastModified"`
+	Language     string `json:"language"`
+}
+
+// Updated shows when the resume last changed, such as "Dec 2026", or nothing
+// when it does not say.
+func (m Meta) Updated() (string, error) {
+	day, _, _ := strings.Cut(m.LastModified, "T")
+	return Date(day).Format()
 }

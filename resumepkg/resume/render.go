@@ -37,8 +37,8 @@ type Page struct {
 	// Root leads from this page to the site's root: "" or "../". Links are
 	// relative so the pages also work from disk, which is how the PDF is printed.
 	Root    string
-	HasPDF  bool
-	Photo   string // File name of the photo, or empty for none.
+	PDF     dt.Filename // File name of the PDF, or empty for none.
+	Photo   string      // File name of the photo, or empty for none.
 	HasFAQ  bool
 	Resume  *Resume
 	Recent  []Work

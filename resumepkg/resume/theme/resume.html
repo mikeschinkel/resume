@@ -1,3 +1,9 @@
+{{ define "head" }}
+{{- with .Resume.Meta.Updated }}
+<style>@page{@bottom-right{content:"Updated {{ . }}";font:8pt -apple-system,BlinkMacSystemFont,sans-serif;color:#444}}</style>
+{{- end }}
+{{- end }}
+
 {{ define "main" }}
 {{- with .Resume.Basics }}
 <div class="intro">

@@ -14,6 +14,7 @@
 <meta property="og:description" content="{{ .Description }}">
 <meta property="og:url" content="{{ .Canonical }}">
 <meta property="og:type" content="profile">
+{{- block "head" . }}{{ end }}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +27,7 @@
   <nav aria-label="Site">
     {{- if .Root }}<a href="{{ .Root }}index.html">Résumé</a>{{ end }}
     {{- if .HasFAQ }}<a href="faq/index.html">FAQ</a>{{ end }}
-    {{- if .HasPDF }}<a href="{{ .Root }}resume.pdf">PDF</a>{{ end }}
+    {{- with .PDF }}<a href="{{ $.Root }}{{ . }}">PDF</a>{{ end }}
     <a href="{{ .Root }}resume.json">JSON</a>
     <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
   </nav>

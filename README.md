@@ -28,9 +28,10 @@ Without just:
 go run ./cmd/resume build --faq FAQ.md --photo photo.jpg
 ```
 
-That validates `resume.json`, then writes `index.html`, `resume.pdf`,
-`resume.json`, `photo.jpg` and `faq/index.html` to `build/`. Add `--no-pdf` to skip the PDF
-and the need for Chrome.
+That validates `resume.json`, then writes the site to `build/`: `index.html`,
+`faq/index.html`, `resume.json`, `photo.jpg` and `Mike-Schinkel-Resume.pdf`,
+with a copy at its old name, `resume.pdf`. Add `--no-pdf` to skip the PDF and
+the need for Chrome.
 
 ## Edit
 
@@ -39,6 +40,8 @@ and the need for Chrome.
 - To keep a whole job off the PDF, give it `"custom": {"resume": {"pdf": false}}`.
 - Jobs that ended before 2010 go under "Earlier career".
 - Leave out `endDate` for something current.
+- Change `meta.lastModified` when the content changes. The PDF shows it at the
+  bottom of each page.
 - Summaries and highlights may use inline Markdown.
 
 ## Publish

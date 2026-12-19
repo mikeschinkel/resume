@@ -16,7 +16,7 @@ build:
 
 # Build, then open the page and the PDF (macOS)
 preview: build
-    open build/index.html build/resume.pdf
+    open build/index.html build/*-Resume.pdf
 
 # Vet and test
 test:
