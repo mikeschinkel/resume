@@ -8,6 +8,7 @@
 <link rel="canonical" href="{{ .Canonical }}">
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem('ms-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-ms',t)}catch(e){}</script>
+<script>if(location.protocol!=='file:'&&/\/index\.html$/.test(location.pathname))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash)</script>
 <link rel="stylesheet" href="{{ .Root }}assets/resume.css">
 <link rel="icon" href="{{ .Root }}assets/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{{ .Title }}">
@@ -27,7 +28,7 @@
   <nav aria-label="Site">
     {{- if .Root }}<a href="{{ .Root }}index.html">Résumé</a>{{ end }}
     {{- if .HasFAQ }}<a href="faq/index.html">FAQ</a>{{ end }}
-    {{- with .PDF }}<a href="{{ $.Root }}{{ . }}">PDF</a>{{ end }}
+    {{- if .PDF }}<a href="{{ .Root }}download/index.html">PDF</a>{{ end }}
     <a href="{{ .Root }}resume.json">JSON</a>
     <button class="theme-btn" id="themeBtn" type="button" hidden>Theme</button>
   </nav>

@@ -97,7 +97,7 @@ func TestBuildRealResume(t *testing.T) {
 			t.Errorf("index.html lacks %q", want)
 		}
 	}
-	if strings.Contains(page, ".pdf\"") {
+	if strings.Contains(page, ".pdf\"") || strings.Contains(page, "download/") {
 		t.Error("index.html links a PDF that --no-pdf did not build")
 	}
 	if strings.Contains(readFile(t, out, "faq", "index.html"), `href=""`) {

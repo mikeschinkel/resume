@@ -29,9 +29,12 @@ go run ./cmd/resume build --faq FAQ.md --photo photo.jpg
 ```
 
 That validates `resume.json`, then writes the site to `build/`: `index.html`,
-`faq/index.html`, `resume.json`, `photo.jpg` and `Mike-Schinkel-Resume.pdf`,
+`faq/index.html`, `download/index.html`, `resume.json`, `photo.jpg` and `Mike-Schinkel-Resume.pdf`,
 with a copy at its old name, `resume.pdf`. Add `--no-pdf` to skip the PDF and
 the need for Chrome.
+
+The PDF links go to `/download/`, which leads straight on to the PDF, so that
+Cloudflare Web Analytics can count them as page views.
 
 ## Edit
 

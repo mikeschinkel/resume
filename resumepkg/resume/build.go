@@ -17,9 +17,10 @@ const (
 	photoFile  = dt.Filename("photo.jpg")
 	// oldPDFFile is the PDF's first address. It gets a copy, because GitHub
 	// Pages cannot redirect a PDF.
-	oldPDFFile = dt.Filename("resume.pdf")
-	indexFile  = dt.Filename("index.html")
-	faqDir     = "faq"
+	oldPDFFile  = dt.Filename("resume.pdf")
+	indexFile   = dt.Filename("index.html")
+	faqDir      = "faq"
+	downloadDir = "download"
 
 	dirMode  = 0o755
 	fileMode = 0o644
@@ -42,7 +43,7 @@ type BuildArgs struct {
 
 // Build validates the resume, then writes the site: index.html, the PDF
 // (named after the person, such as Ann-Lee-Resume.pdf), resume.json, the photo,
-// the FAQ page and the theme's assets. It adds and overwrites files in the
+// the FAQ page, the page that leads to the PDF and the theme's assets. It adds and overwrites files in the
 // output directory but never deletes any.
 func Build(args BuildArgs) (err error) {
 	var r *Resume
@@ -125,6 +126,18 @@ func Build(args BuildArgs) (err error) {
 		}
 	}
 	if !args.NoPDF {
+		err = writePage(args.Renderer, dt.FilepathJoin3(out, downloadDir, indexFile), DownloadPage, Page{
+			Title:       page.Title + " PDF",
+			Description: page.Description,
+			Canonical:   dt.URL(string(r.Basics.URL) + downloadDir + "/"),
+			Root:        "../",
+			PDF:         page.PDF,
+			Analytics:   args.Analytics,
+			Resume:      r,
+		})
+		if err != nil {
+			goto end
+		}
 		pdfPath = dt.FilepathJoin(out, page.PDF)
 		err = PrintPDF(PDFArgs{
 			Context: args.Context,

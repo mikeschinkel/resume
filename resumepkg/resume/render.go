@@ -27,6 +27,8 @@ type PageName string
 const (
 	ResumePage PageName = "resume.html"
 	FAQPage    PageName = "faq.html"
+	// DownloadPage leads on to the PDF, so that analytics can count requests.
+	DownloadPage PageName = "download.html"
 )
 
 // Page is what every page template gets.
@@ -66,7 +68,7 @@ func NewHTMLRenderer() (r *HTMLRenderer, err error) {
 	var t *template.Template
 
 	r = &HTMLRenderer{pages: make(map[PageName]*template.Template)}
-	for _, name := range []PageName{ResumePage, FAQPage} {
+	for _, name := range []PageName{ResumePage, FAQPage, DownloadPage} {
 		t, err = template.New(string(name)).Funcs(funcs()).ParseFS(themeFS, themeDir+"/base.html", themeDir+"/"+string(name))
 		if err != nil {
 			err = NewErr(ErrParsingTemplates, "page", string(name), err)

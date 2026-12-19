@@ -1,0 +1,21 @@
+{{ define "head" }}
+<meta name="robots" content="noindex">
+<noscript><meta http-equiv="refresh" content="0;url={{ .Root }}{{ .PDF }}"></noscript>
+{{- end }}
+
+{{ define "main" }}
+<article class="faq">
+  <h1>Résumé PDF</h1>
+  <p>Your PDF is on its way. If it does not open, <a id="pdf" href="{{ .Root }}{{ .PDF }}">get {{ .PDF }}</a>.</p>
+</article>
+<script>
+// This page exists so that analytics can count PDF requests. Go on to the PDF
+// once the page, with its analytics script, has loaded; never wait over 1.5 s.
+(() => {
+  let gone = false;
+  const go = () => { if (!gone) { gone = true; location.replace(document.getElementById('pdf').href); } };
+  addEventListener('load', () => setTimeout(go, 300));
+  setTimeout(go, 1500);
+})();
+</script>
+{{ end }}
