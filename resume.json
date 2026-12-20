@@ -42,7 +42,7 @@
       "highlights": [
         "Built a CLI and Claude Code hooks that turn unsupervised AI coding into a controlled workflow: plan, build, verify, merge",
         "Keeps the developer in charge: Claude raises open questions before coding, and task-specific checks run before anything merges",
-        "Written in Go and Python, moving to all Go"
+        "Written in Python + Go, with plans to move 100% to Go"
       ],
       "keywords": [
         "Go",
