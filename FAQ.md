@@ -318,11 +318,9 @@ Want me to be especially excited to work for you?
 
 ## 16. What makes you special?
 
-The clients who have liked my work over the decades have liked it for the same reason: I develop a deep level of expertise in whatever I choose to focus on in that era of my career.
+I develop a deep level of expertise in whatever I choose to focus on, and that is what clients have liked about my work over the decades. Today that means:
 
-- **Go and Kubernetes** — I helped maintain SingleStore's Kubernetes operator and built an External DNS provider for Five9, plus CLIs, API servers and CI/CD pipelines.
-- **AI-assisted development** — This is my focus now. I am building Endless to run many Claude Code sessions at once while the developer stays in charge of the decisions.
-
-I also founded a company, VBxtras, and grew it to #123 on the 1999 Inc. 500, so I think about the business behind the software and not only the code.
+- **AI-assisted development** — You get software built quickly with AI, without giving up control of it. I approve the plan before Claude writes any code, and I verify the result before anything is merged. I am building Endless to make that way of working practical across many Claude Code sessions at once.
+- **Go and Kubernetes** — You get someone who has already done this work for other companies. I helped maintain SingleStore's Kubernetes operator and built an External DNS provider for Five9, plus CLIs, API servers and CI/CD pipelines.
 
 I am the best fit for a client who wants that expertise to help shape what gets built.
