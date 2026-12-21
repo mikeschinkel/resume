@@ -320,8 +320,9 @@ Want me to be especially excited to work for you?
 
 The clients who have liked my work over the decades have liked it for the same reason: I develop a deep level of expertise in whatever I choose to focus on in that era of my career.
 
-- **Marketing to software developers** — I founded VBxtras, a mail-order company that sold software tools to developers, and grew it to #123 on the 1999 Inc. 500.
 - **Go and Kubernetes** — I helped maintain SingleStore's Kubernetes operator and built an External DNS provider for Five9, plus CLIs, API servers and CI/CD pipelines.
 - **AI-assisted development** — This is my focus now. I am building Endless to run many Claude Code sessions at once while the developer stays in charge of the decisions.
+
+I also founded a company, VBxtras, and grew it to #123 on the 1999 Inc. 500, so I think about the business behind the software and not only the code.
 
 I am the best fit for a client who wants that expertise to help shape what gets built.
