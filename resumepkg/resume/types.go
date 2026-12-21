@@ -1,6 +1,7 @@
 package resume
 
 import (
+	"cmp"
 	"strings"
 
 	"encoding/json"
@@ -20,6 +21,7 @@ type Resume struct {
 	Volunteer    []Volunteer   `json:"volunteer"`
 	Education    []Education   `json:"education"`
 	Meta         Meta          `json:"meta"`
+	Custom       Custom        `json:"custom"`
 }
 
 type Basics struct {
@@ -33,16 +35,25 @@ type Basics struct {
 }
 
 // Custom is this app's corner of the schema's free-form "custom" object:
-// {"resume": {"pdf": false}} keeps an entry on the web page but off the PDF.
+// {"resume": {"pdf": false}} keeps an entry on the web page but off the PDF, and
+// {"resume": {"description": "..."}} at the top level describes the page to
+// search engines.
 type Custom struct {
 	Resume struct {
-		PDF *bool `json:"pdf"`
+		PDF         *bool  `json:"pdf"`
+		Description string `json:"description"`
 	} `json:"resume"`
 }
 
 // WebOnly reports whether the entry is left off the PDF.
 func (c Custom) WebOnly() bool {
 	return c.Resume.PDF != nil && !*c.Resume.PDF
+}
+
+// Description is the text search engines and link previews show for the page:
+// the custom description, or the label when there is none.
+func (r *Resume) Description() string {
+	return cmp.Or(r.Custom.Resume.Description, r.Basics.Label)
 }
 
 // Location is a place. The schema also allows plain text for some sections,

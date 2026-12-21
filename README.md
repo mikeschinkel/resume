@@ -30,7 +30,8 @@ go run ./cmd/resume build --faq FAQ.md --photo photo.jpg
 
 That validates `resume.json`, then writes the site to `build/`: `index.html`,
 `faq/index.html`, `download/index.html`, `resume.json`, `photo.jpg` and `Mike-Schinkel-Resume.pdf`,
-with a copy at its old name, `resume.pdf`. Add `--no-pdf` to skip the PDF and
+with a copy at its old name, `resume.pdf`. It also writes `sitemap.xml` and
+`robots.txt` for search engines. Add `--no-pdf` to skip the PDF and
 the need for Chrome.
 
 The PDF links go to `/download/`, which leads straight on to the PDF, so that
@@ -41,6 +42,8 @@ Cloudflare Web Analytics can count them as page views.
 - The PDF shows the first four highlights of each job and the first four
   projects; the web page shows them all. Put the strongest first.
 - To keep a whole job off the PDF, give it `"custom": {"resume": {"pdf": false}}`.
+- The description that search engines show is `custom.resume.description` at the
+  end of `resume.json`.
 - Jobs that ended before 2010 go under "Earlier career".
 - Leave out `endDate` for something current.
 - Change `meta.lastModified` when the content changes. The PDF shows it at the

@@ -46,6 +46,8 @@ type Page struct {
 	Recent  []Work
 	Earlier []Work
 	Body    template.HTML
+	// Person is JSON-LD that describes the person, or empty for none.
+	Person template.JS
 	// Analytics is a Cloudflare Web Analytics site token, or empty for none.
 	Analytics string
 }

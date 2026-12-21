@@ -560,5 +560,10 @@
     "version": "v2.0.0",
     "lastModified": "2026-12-18T00:00:00",
     "language": "en"
+  },
+  "custom": {
+    "resume": {
+      "description": "Résumé of Mike Schinkel, a Go developer who builds CLI tools and AI-assisted development workflows. Available for contract work."
+    }
   }
 }

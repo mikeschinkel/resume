@@ -1,9 +1,13 @@
 package resumepkg_test
 
 import (
+	"encoding/json"
+	"encoding/xml"
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -109,6 +113,62 @@ func TestBuildRealResume(t *testing.T) {
 	readFile(t, out, "photo.jpg")
 	for _, asset := range []string{"resume.css", "resume.js", "favicon.svg", "fonts/source-code-pro-normal-latin.woff2"} {
 		readFile(t, out, "assets", asset)
+	}
+}
+
+func TestBuildForSearchEngines(t *testing.T) {
+	const site = "https://hire.mikeschinkel.com/"
+	const description = `content="Résumé of Mike Schinkel, a Go developer who builds CLI tools and AI-assisted development workflows. Available for contract work."`
+	out := t.TempDir()
+	got := run(t, "build", "--no-pdf", "--faq", realFAQ, "--out", out, realResume)
+	if got.Err != nil {
+		t.Fatal(got.Err)
+	}
+	page := readFile(t, out, "index.html")
+	for _, want := range []string{
+		`<title>Mike Schinkel — Résumé</title>`,
+		`<meta name="description" ` + description,
+		`<meta property="og:description" ` + description,
+	} {
+		if !strings.Contains(page, want) {
+			t.Errorf("index.html lacks %q", want)
+		}
+	}
+
+	_, block, _ := strings.Cut(page, `<script type="application/ld+json">`)
+	block, _, _ = strings.Cut(block, "</script>")
+	var person map[string]any
+	err := json.Unmarshal([]byte(block), &person)
+	if err != nil {
+		t.Fatalf("JSON-LD: %v in %q", err, block)
+	}
+	want := map[string]any{
+		"@context": "https://schema.org",
+		"@type":    "Person",
+		"name":     "Mike Schinkel",
+		"jobTitle": "Go developer building CLI tools and AI-assisted development workflows",
+		"url":      site,
+		"sameAs":   []any{"https://github.com/mikeschinkel", "https://www.linkedin.com/in/mikeschinkel"},
+	}
+	if !reflect.DeepEqual(person, want) {
+		t.Errorf("JSON-LD = %v, want %v", person, want)
+	}
+
+	var sitemap struct {
+		Locs []string `xml:"url>loc"`
+	}
+	err = xml.Unmarshal([]byte(readFile(t, out, "sitemap.xml")), &sitemap)
+	if err != nil {
+		t.Fatal(err)
+	}
+	locs := []string{site, site + "faq/"}
+	if !slices.Equal(sitemap.Locs, locs) {
+		t.Errorf("sitemap lists %q, want %q", sitemap.Locs, locs)
+	}
+	robots := "User-agent: *\nAllow: /\n\nSitemap: " + site + "sitemap.xml\n"
+	text := readFile(t, out, "robots.txt")
+	if text != robots {
+		t.Errorf("robots.txt = %q, want %q", text, robots)
 	}
 }
 

@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"io/fs"
 	"strings"
+	"time"
 	"unicode"
 
 	"github.com/mikeschinkel/go-cliutil"
@@ -43,8 +44,9 @@ type BuildArgs struct {
 
 // Build validates the resume, then writes the site: index.html, the PDF
 // (named after the person, such as Ann-Lee-Resume.pdf), resume.json, the photo,
-// the FAQ page, the page that leads to the PDF and the theme's assets. It adds and overwrites files in the
-// output directory but never deletes any.
+// the FAQ page, the page that leads to the PDF, the theme's assets and, when the
+// resume gives the site's address, sitemap.xml and robots.txt. It adds and
+// overwrites files in the output directory but never deletes any.
 func Build(args BuildArgs) (err error) {
 	var r *Resume
 	var raw, faq, photo, pdf []byte
@@ -52,6 +54,7 @@ func Build(args BuildArgs) (err error) {
 	var body template.HTML
 	var out dt.DirPath
 	var pdfPath dt.Filepath
+	var public []dt.URL // Pages for the sitemap; not the download page.
 
 	r, raw, err = Load(args.Resume)
 	if err != nil {
@@ -64,7 +67,7 @@ func Build(args BuildArgs) (err error) {
 	}
 	page = Page{
 		Title:       r.Basics.Name + " — Résumé",
-		Description: r.Basics.Label,
+		Description: r.Description(),
 		Canonical:   r.Basics.URL,
 		HasFAQ:      args.FAQ != "",
 		Analytics:   args.Analytics,
@@ -72,6 +75,10 @@ func Build(args BuildArgs) (err error) {
 	}
 	if !args.NoPDF {
 		page.PDF = pdfName(r.Basics.Name)
+	}
+	page.Person, err = personJSON(r.Basics)
+	if err != nil {
+		goto end
 	}
 	page.Recent, page.Earlier, err = splitWork(r.Work)
 	if err != nil {
@@ -101,6 +108,7 @@ func Build(args BuildArgs) (err error) {
 	if err != nil {
 		goto end
 	}
+	public = append(public, page.Canonical)
 	if args.FAQ != "" {
 		faq, err = args.FAQ.ReadFile()
 		if err != nil {
@@ -121,6 +129,13 @@ func Build(args BuildArgs) (err error) {
 			Resume:      r,
 			Body:        body,
 		})
+		if err != nil {
+			goto end
+		}
+		public = append(public, dt.URL(string(r.Basics.URL)+faqDir+"/"))
+	}
+	if r.Basics.URL != "" {
+		err = writeSitemap(out, r.Basics.URL, public, time.Now())
 		if err != nil {
 			goto end
 		}
