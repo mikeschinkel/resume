@@ -323,7 +323,7 @@ The clients who have liked my work over the decades have liked it for the same r
 - **Clipper** — I taught it to programmers professionally.
 - **Visual Basic** — I founded VBxtras, which sold software tools to Visual Basic developers and reached #123 on the 1999 Inc. 500.
 - **WordPress** — I ran an agency that built complex sites and plugins.
-- **Go and Kubernetes** — I have built operators, CLIs, API servers and CI/CD pipelines.
+- **Go and Kubernetes** — I helped maintain SingleStore's Kubernetes operator and built an External DNS provider for Five9, plus CLIs, API servers and CI/CD pipelines.
 - **AI-assisted development** — This is my focus now. I am building Endless to run many Claude Code sessions at once while the developer stays in charge of the decisions.
 
 I am the best fit for a client who wants that expertise to help shape what gets built.
