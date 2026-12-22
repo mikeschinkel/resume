@@ -187,8 +187,7 @@ I use the Go standard library whenever possible. Beyond that, these are the pack
 3. [**YAML**](https://pkg.go.dev/gopkg.in/yaml.v3) — _(for configuration files)_
 4. [**Bubble Tea**](https://github.com/charmbracelet/bubbletea) — _(terminal UIs, along with its companions Lip Gloss and Bubbles)_
 5. [**x/tools**](https://pkg.go.dev/golang.org/x/tools) and [**x/mod**](https://pkg.go.dev/golang.org/x/mod) — _(for programs that analyze Go code and modules)_
-6. [**testify**](https://github.com/stretchr/testify) — _(test assertions)_
-7. [**GoReleaser**](https://goreleaser.com/) — _(builds and publishes releases)_
+6. [**GoReleaser**](https://goreleaser.com/) — _(builds and publishes releases)_
 
 And these are my own open-source packages that I use most:
 1. [**go-dt**](https://github.com/mikeschinkel/go-dt) — _(domain types such as file paths, identifiers and URLs; used in more than 20 of my projects)_
