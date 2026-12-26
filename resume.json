@@ -61,7 +61,7 @@
       "url": "https://newclarity.net/",
       "startDate": "2006-10",
       "highlights": [
-        "Merged four WordPress blogs (2004–2025) into one Hugo site in 3 days, keeping old links working through redirects and testing against 10,500 logged URLs; replaced 514 dead links with archived copies",
+        "Merged four WordPress blogs (2004–2025) into one Hugo site, most of it within a week, keeping old links working through redirects and testing against 10,500 logged URLs; replaced 514 dead links with archived copies",
         "Built a Chrome extension for managing LinkedIn comments in 3 days (private, demo on request)",
         "Ran NewClarity for about a decade as a WordPress agency, building complex sites and plugins and leading development teams for clients",
         "Served 10+ clients over two decades, specializing in recent years in Go, Kubernetes and automated CI/CD build systems",
